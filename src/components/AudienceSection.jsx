@@ -38,7 +38,7 @@ export default function AudienceSection() {
             <li className="audience__card" id={`publico-${id}`} key={id}>
               <img className="audience__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
               <div className="audience__copy">
-                <Icon className="audience__icon" width={24} height={24} aria-hidden="true" />
+                <Icon className="audience__icon accent-icon" width={24} height={24} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{description}</p>
               </div>

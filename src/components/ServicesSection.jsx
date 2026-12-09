@@ -52,7 +52,7 @@ export default function ServicesSection() {
   const MotionIcon = paused ? PlayCircle : PauseCircle;
 
   return (
-    <section className="framed-panel services" id="servicos" aria-labelledby="services-title">
+    <section className="framed-panel services" id="servicos" aria-labelledby="services-title" tabIndex={-1}>
 
       <div className="services__inner">
         <h2 id="services-title">Soluções completas para cada fase da sua empresa.</h2>
@@ -67,7 +67,7 @@ export default function ServicesSection() {
                   href={`${whatsappUrl}?text=${message}`}
                   aria-label={`Solicitar orçamento: ${title}`}
                 >
-                  <Icon className="services__icon" width={24} height={24} aria-hidden="true" />
+                  <Icon className="services__icon accent-icon" width={24} height={24} aria-hidden="true" />
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </a>

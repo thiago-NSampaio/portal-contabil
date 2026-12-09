@@ -7,7 +7,7 @@ const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
 
 export default function HeroSection() {
   return (
-    <section className="framed-panel portal-hero" id="inicio" aria-labelledby="hero-title">
+    <section className="framed-panel portal-hero" id="inicio" aria-labelledby="hero-title" tabIndex={-1}>
       <div className="portal-hero__layout">
         <div className="portal-hero__copy enter-soft">
           <h1 id="hero-title">
@@ -28,8 +28,8 @@ export default function HeroSection() {
             </a>
           </div>
           <ul className="portal-hero__trust" aria-label="Segurança fiscal">
-            <li><ShieldTick width={18} height={18} aria-hidden="true" /> Segurança fiscal</li>
-            <li><FileCheck02 width={18} height={18} aria-hidden="true" /> Certidões negativas</li>
+            <li><ShieldTick className="accent-icon" width={18} height={18} aria-hidden="true" /> Segurança fiscal</li>
+            <li><FileCheck02 className="accent-icon" width={18} height={18} aria-hidden="true" /> Certidões negativas</li>
           </ul>
         </div>
 

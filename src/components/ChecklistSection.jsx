@@ -15,7 +15,7 @@ export default function ChecklistSection() {
   const checkedCount = checks.filter(({ id }) => checkedItems[id]).length;
 
   return (
-    <section className="framed-panel fiscal-checklist" aria-labelledby="checklist-title">
+    <section className="framed-panel fiscal-checklist" id="checklist-fiscal" data-contact-surface="dark" aria-labelledby="checklist-title" tabIndex={-1}>
       <div className="fiscal-checklist__inner">
         <div className="fiscal-checklist__intro">
           <h2 id="checklist-title">Sua empresa está 100% protegida contra multas e bloqueios?</h2>

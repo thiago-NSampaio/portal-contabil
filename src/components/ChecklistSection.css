@@ -1,7 +1,7 @@
 .fiscal-checklist {
   padding: clamp(36px, 6vw, 88px) clamp(20px, 5vw, 72px);
   background: var(--color-primary-900);
-  color: var(--color-surface);
+  color: var(--bg-surface);
 }
 
 .fiscal-checklist__inner {
@@ -44,6 +44,7 @@
 
 .fiscal-checklist__summary p {
   margin: 0;
+  color: var(--color-text-on-dark);
 }
 
 .fiscal-checklist__summary output {
@@ -69,14 +70,14 @@
   align-items: center;
   min-height: 52px;
   padding: 12px 14px;
-  border: 1px solid rgb(255 255 255 / .22);
+  border: 1px solid var(--border-on-dark);
   border-radius: 14px;
   cursor: pointer;
 }
 
 .fiscal-checklist__item:hover,
 .fiscal-checklist__item:has(input:checked) {
-  background: rgb(255 255 255 / .07);
+  background: color-mix(in srgb, var(--bg-subtle) 7%, var(--color-primary-900));
 }
 
 .fiscal-checklist__item:has(input:focus-visible),
@@ -92,6 +93,10 @@
 }
 
 .fiscal-checklist__item svg {
+  color: var(--color-text-on-dark);
+}
+
+.fiscal-checklist__item input:checked + svg {
   color: var(--color-accent-500);
 }
 

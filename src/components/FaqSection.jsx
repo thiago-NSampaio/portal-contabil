@@ -29,7 +29,7 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section className="framed-panel faq" aria-labelledby="faq-title">
+    <section className="framed-panel faq" id="duvidas" aria-labelledby="faq-title" tabIndex={-1}>
       <div className="faq__inner">
         <h2 id="faq-title">Dúvidas frequentes sobre nossa assessoria.</h2>
         <div className="faq__items">
@@ -48,7 +48,7 @@ export default function FaqSection() {
                     onClick={() => setOpenIndex((current) => current === index ? null : index)}
                   >
                     {question}
-                    <ChevronDown width={24} height={24} aria-hidden="true" />
+                    <ChevronDown className="accent-icon" width={24} height={24} aria-hidden="true" />
                   </button>
                 </h3>
                 <p className="faq__answer" id={answerId} hidden={!expanded}>{answer}</p>

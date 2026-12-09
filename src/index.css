@@ -10,15 +10,20 @@
   --color-primary-900: #14244B;
   --color-primary-700: #1D4ED8;
   --color-accent-500: #F4B400;
-  --color-accent-soft: color-mix(in srgb, var(--color-accent-500) 24%, var(--color-surface));
+  --color-accent-soft: #FEF5D9;
+  --border-accent-soft: #FDE68A;
   --color-cta-500: #ceff00;
   --color-cta-600: #b8e600;
   --color-cta-text: var(--color-primary-900);
-  --color-bg-light: #F8FAFC;
-  --color-surface: #FFFFFF;
-  --color-border: #E2E8F0;
-  --color-text-main: #1E293B;
-  --color-text-muted: #64748B;
+  --bg-page: #F5F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF1F8;
+  --border-subtle: #DCE3F0;
+  --border-control: #76839B;
+  --border-on-dark: rgb(220 227 240 / .24);
+  --color-text-main: #2B3A55;
+  --color-text-muted: #5B6B88;
+  --color-text-on-dark: var(--bg-subtle);
   --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
@@ -30,7 +35,7 @@
 body {
   margin: 0;
   overflow-x: hidden;
-  background: var(--color-bg-light);
+  background: var(--bg-page);
   color: var(--color-text-main);
   font: 400 1rem/1.5 var(--font-body);
 }
@@ -39,6 +44,11 @@ body {
   font-family: var(--font-heading);
 }
 
+.accent-icon {
+  border: 1px solid var(--border-accent-soft);
+  background: var(--color-accent-soft);
+  color: var(--color-primary-900);
+}
 
 @supports ((background-clip: text) and (-webkit-text-stroke: 1px currentColor)) {
   .text-stencil {
@@ -64,8 +74,8 @@ body {
   align-items: center;
   min-height: calc(100svh - 2);
   padding: clamp(24px, 8vw, 112px);
-  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--color-primary-900) 85%, var(--color-surface)), var(--color-primary-900) 65%);
-  color: var(--color-surface);
+  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--color-primary-900) 85%, var(--bg-surface)), var(--color-primary-900) 65%);
+  color: var(--bg-surface);
 }
 
 .setup-wordmark {
@@ -100,8 +110,15 @@ body {
 }
 
 .button-cta {
+  border: 1px solid var(--contact-border, rgb(20 36 75 / .15));
+  outline: 1px solid var(--contact-outline, var(--border-control));
   background: var(--color-cta-500);
   color: var(--color-cta-text);
+}
+
+[data-contact-surface='dark'] {
+  --contact-border: transparent;
+  --contact-outline: transparent;
 }
 
 .setup-check__button {
@@ -116,7 +133,7 @@ body {
 .button-cta:focus-visible,
 .setup-check__button:focus-visible {
   outline: 2px solid currentColor;
-  box-shadow: 0 0 0 4px var(--color-surface);
+  box-shadow: 0 0 0 4px var(--bg-surface);
 }
 
 .setup-status {

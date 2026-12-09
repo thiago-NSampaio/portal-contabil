@@ -1,6 +1,6 @@
 .pillars {
   padding: clamp(36px, 6vw, 88px) clamp(18px, 5vw, 72px);
-  background: var(--color-surface);
+  background: var(--bg-surface);
   color: var(--color-primary-900);
 }
 
@@ -57,7 +57,7 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  color: var(--color-accent-soft);
+  color: var(--bg-subtle);
   font: 800 clamp(1.5rem, 9.8cqi, 8rem)/1 var(--font-heading);
   letter-spacing: -.055em;
   text-align: center;
@@ -77,9 +77,9 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border-subtle);
   border-radius: 24px;
-  background: var(--color-surface);
+  background: var(--bg-surface);
 }
 
 .pillars__card:nth-child(2) {
@@ -91,7 +91,7 @@
   width: 100%;
   aspect-ratio: 1.45;
   object-fit: cover;
-  background: #DCE8F8;
+  background: var(--bg-subtle);
 }
 
 .pillars__card:last-child .pillars__photo {
@@ -111,10 +111,8 @@
   width: 48px;
   height: 48px;
   transform: translateY(-50%);
-  border: 3px solid var(--color-surface);
   border-radius: 50%;
-  background: var(--color-accent-500);
-  color: var(--color-primary-900);
+  box-shadow: 0 0 0 3px var(--bg-surface);
 }
 
 .pillars__card h3 {

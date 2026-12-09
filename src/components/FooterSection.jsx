@@ -7,7 +7,7 @@ const teamPhoto = `${import.meta.env.BASE_URL}images/portal-contabil/friendly-ac
 
 export default function FooterSection() {
   return (
-    <footer className="framed-panel portal-footer">
+    <footer className="framed-panel portal-footer" data-contact-surface="dark">
       <div className="portal-footer__inner">
         <div className="portal-footer__content">
           <div className="portal-footer__cta">

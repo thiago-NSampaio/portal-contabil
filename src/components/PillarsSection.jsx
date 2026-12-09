@@ -28,7 +28,7 @@ const pillars = [
 
 export default function PillarsSection() {
   return (
-    <section className="framed-panel pillars" aria-labelledby="pillars-title">
+    <section className="framed-panel pillars" id="seguranca-fiscal" aria-labelledby="pillars-title" tabIndex={-1}>
       <div className="pillars__inner">
         <header className="pillars__header">
           <span className="pillars__badge">ASSESSORIA CONTÁBIL EM MANAUS</span>
@@ -46,7 +46,7 @@ export default function PillarsSection() {
               <li id={id} key={title} className="pillars__card">
                 <img className="pillars__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
                 <div className="pillars__card-copy">
-                  <span className="pillars__icon">
+                  <span className="pillars__icon accent-icon">
                     <Icon width={24} height={24} aria-hidden="true" />
                   </span>
                   <h3>{title}</h3>

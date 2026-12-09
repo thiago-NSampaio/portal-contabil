@@ -1,7 +1,7 @@
 .portal-hero {
   overflow: clip;
   color: var(--color-primary-900);
-  background: linear-gradient(125deg, #DCE8F8 0%, #EBF2FC 56%, #F8FAFC 100%);
+  background: linear-gradient(125deg, var(--bg-subtle), var(--bg-page) 68%);
 }
 
 .portal-hero a {
@@ -128,10 +128,8 @@
   flex: none;
   width: 24px;
   height: 24px;
-  padding: 3px;
+  padding: 2px;
   border-radius: 50%;
-  background: var(--color-accent-500);
-  color: var(--color-primary-900);
 }
 
 .portal-hero__secondary {
@@ -143,12 +141,12 @@
   padding: 10px 16px;
   border: 1px solid var(--color-primary-900);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--bg-surface);
   font-weight: 700;
 }
 
 .portal-hero__secondary:hover {
-  background: var(--color-bg-light);
+  background: var(--bg-page);
 }
 
 .portal-hero__visual {
@@ -157,9 +155,6 @@
   align-items: end;
   min-width: 0;
 }
-
-.portal-hero__portrait,
-
 
 .portal-hero__portrait {
   overflow: hidden;
@@ -186,7 +181,7 @@
 .portal-hero__avatars img {
   width: 38px;
   height: 38px;
-  border: 2px solid var(--color-surface);
+  border: 2px solid var(--bg-surface);
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;

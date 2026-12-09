@@ -5,9 +5,10 @@ import './PortalHeader.css';
 
 const navigation = [
   ['Início', '#inicio'],
+  ['Segurança fiscal', '#seguranca-fiscal'],
   ['Soluções', '#servicos'],
-  ['Para Quem', '#empresas'],
-  ['Dúvidas', '#faq-title'],
+  ['Checklist fiscal', '#checklist-fiscal'],
+  ['Dúvidas', '#duvidas'],
 ];
 
 function NavigationLinks({ activeSection, onNavigate }) {
@@ -35,7 +36,7 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
     function updateHeader() {
       frame = 0;
       const headerHeight = headerBar.current.offsetHeight;
-      const current = sections.findLast(([, section]) => section?.getBoundingClientRect().top <= headerHeight + 24);
+      const current = sections.findLast(([, section]) => section?.getBoundingClientRect().top <= headerHeight + 1);
       setActiveSection(current?.[0] ?? '#inicio');
       setPastHero(hero.getBoundingClientRect().bottom <= headerHeight);
     }
@@ -102,7 +103,6 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
     setMenuOpen(false);
     requestAnimationFrame(() => {
       if (!destination) return;
-      destination.setAttribute('tabindex', '-1');
       destination.focus({ preventScroll: true });
       destination.scrollIntoView();
     });
@@ -111,7 +111,7 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
   return (
     <>
       <a className="portal-skip-link" href="#conteudo" inert={menuOpen}>Pular para o conteúdo</a>
-      <header className="portal-header" data-menu-open={menuOpen} onKeyDown={handleKeyDown}>
+      <header className="portal-header" data-contact-surface="dark" data-menu-open={menuOpen} onKeyDown={handleKeyDown}>
         <div ref={headerBar} className="portal-header__bar" data-scrolled={pastHero && !menuOpen}>
           <a ref={brand} className="portal-header__brand" href="#inicio" aria-label="Portal Contábil" onClick={handleNavigate}>
             Portal<span className="portal-header__brand-badge">CONTÁBIL</span>
