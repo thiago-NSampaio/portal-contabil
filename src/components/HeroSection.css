@@ -1,7 +1,7 @@
 .portal-hero {
   overflow: clip;
-  color: var(--color-primary-900);
-  background: linear-gradient(125deg, var(--bg-subtle), var(--bg-page) 68%);
+  color: var(--bg-surface);
+  background: linear-gradient(180deg, var(--color-primary-900) 12%, #0E1A36);
 }
 
 .portal-hero a {
@@ -10,7 +10,7 @@
 }
 
 .portal-hero :is(a, button):focus-visible {
-  outline: 2px solid var(--color-primary-700);
+  outline: 2px solid var(--color-accent-500);
   outline-offset: 4px;
 }
 
@@ -59,45 +59,17 @@
 }
 
 .hero-highlight {
-  position: relative;
-  z-index: 1;
   display: inline-block;
-  padding: 0 6px;
-}
-
-.hero-highlight::before {
-  position: absolute;
-  z-index: -1;
-  right: 0;
-  bottom: 4px;
-  left: 0;
-  height: 52%;
-  border-radius: 6px;
+  padding: 0 8px;
+  border-radius: .17em;
   background: var(--color-accent-500);
-  content: '';
-  transform-origin: left center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .portal-hero__copy.enter-soft {
-    --hero-entry-duration: 560ms;
-    animation-duration: var(--hero-entry-duration);
-  }
-
-  .hero-highlight::before {
-    animation: hero-highlight-reveal .6s cubic-bezier(.16, 1, .3, 1) calc(var(--hero-entry-duration) + .25s) both;
-  }
-
-  @keyframes hero-highlight-reveal {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
+  color: var(--color-primary-900);
 }
 
 .portal-hero__copy p {
   max-width: 49ch;
   margin: 20px 0 28px;
-  color: var(--color-text-main);
+  color: #CBD5E1;
   line-height: 1.65;
 }
 
@@ -114,6 +86,7 @@
   margin: 20px 0 0;
   padding: 0;
   list-style: none;
+  color: #E2E8F0;
   font-size: .8125rem;
   font-weight: 700;
 }
@@ -126,10 +99,7 @@
 
 .portal-hero__trust svg {
   flex: none;
-  width: 24px;
-  height: 24px;
-  padding: 2px;
-  border-radius: 50%;
+  color: var(--color-accent-500);
 }
 
 .portal-hero__secondary {
@@ -139,14 +109,14 @@
   gap: 8px;
   min-height: 48px;
   padding: 10px 16px;
-  border: 1px solid var(--color-primary-900);
+  border: 1px solid rgb(255 255 255 / .25);
   border-radius: 999px;
-  background: var(--bg-surface);
+  background: rgb(255 255 255 / .08);
   font-weight: 700;
 }
 
 .portal-hero__secondary:hover {
-  background: var(--bg-page);
+  background: rgb(255 255 255 / .16);
 }
 
 .portal-hero__visual {
@@ -158,8 +128,10 @@
 
 .portal-hero__portrait {
   overflow: hidden;
-  width: 80%;
+  width: 100%;
   height: clamp(420px, 39vw, 610px);
+  border: 1px solid rgb(244 180 0 / .25);
+  border-bottom: 0;
   border-radius: 46% 46% 0 0 / 18% 18% 0 0;
 }
 
@@ -229,8 +201,5 @@
     display: grid;
   }
 
-  .portal-hero__portrait {
-    width: 88%;
-  }
 }
 
