@@ -1,0 +1,112 @@
+.fiscal-checklist {
+  padding: clamp(36px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  background: var(--color-primary-900);
+  color: var(--color-surface);
+}
+
+.fiscal-checklist__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(26px, 6vw, 88px);
+  align-items: start;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.fiscal-checklist__intro::before {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  background: var(--color-accent-500);
+  content: '';
+}
+
+.fiscal-checklist h2 {
+  max-width: 17ch;
+  margin: 0;
+  font-size: clamp(2rem, 4.25vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.fiscal-checklist__summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+}
+
+.fiscal-checklist__summary p {
+  margin: 0;
+}
+
+.fiscal-checklist__summary output {
+  color: var(--color-accent-500);
+  font-size: .875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fiscal-checklist__items {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.fiscal-checklist__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.fiscal-checklist__item:hover,
+.fiscal-checklist__item:has(input:checked) {
+  background: rgb(255 255 255 / .07);
+}
+
+.fiscal-checklist__item:has(input:focus-visible),
+.fiscal-checklist__cta:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 3px;
+}
+
+.fiscal-checklist__item input {
+  position: absolute;
+  inset-inline-start: 14px;
+  opacity: 0;
+}
+
+.fiscal-checklist__item svg {
+  color: var(--color-accent-500);
+}
+
+.fiscal-checklist__cta {
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.fiscal-checklist__cta svg {
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .fiscal-checklist__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

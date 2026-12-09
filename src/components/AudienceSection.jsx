@@ -1,0 +1,51 @@
+import React from 'react';
+import { Briefcase01, Building07, Users03 } from '@untitledui/icons';
+import './AudienceSection.css';
+
+const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
+
+const audiences = [
+  {
+    id: 'para-mei',
+    title: 'Autônomos e MEIs',
+    description: 'Para quem precisa formalizar o trabalho, emitir notas fiscais e manter o CNPJ ativo (incluindo suporte a parceiros locais como Moto+ Benefícios).',
+    image: 'profissional-autonoma.webp',
+    icon: Briefcase01,
+  },
+  {
+    id: 'empresas',
+    title: 'Pequenas, Médias e Grandes Empresas',
+    description: 'Para empresários que buscam crescer com gestão financeira organizada, suporte consultivo e redução legal de impostos.',
+    image: 'planejamento-tributario.webp',
+    icon: Building07,
+  },
+  {
+    id: 'terceiro-setor',
+    title: 'Terceiro Setor e Assessoria Política',
+    description: 'Para associações, ONGs, institutos e mandatos que exigem transparência, conformidade e prestação de contas rigorosa.',
+    image: 'gestao-de-equipe.webp',
+    icon: Users03,
+  },
+];
+
+export default function AudienceSection() {
+  return (
+    <section className="framed-panel audience" id="para-quem" aria-labelledby="audience-title">
+      <div className="audience__inner">
+        <h2 id="audience-title">Atendimento sob medida para o seu perfil.</h2>
+        <ul className="audience__grid">
+          {audiences.map(({ id, title, description, image, icon: Icon }) => (
+            <li className="audience__card" id={`publico-${id}`} key={id}>
+              <img className="audience__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
+              <div className="audience__copy">
+                <Icon className="audience__icon" width={24} height={24} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
