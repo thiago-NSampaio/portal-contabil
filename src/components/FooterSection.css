@@ -1,12 +1,45 @@
 .portal-footer {
-  padding: clamp(36px, 6vw, 88px) clamp(20px, 5vw, 72px) max(88px, calc(72px + env(safe-area-inset-bottom)));
-  background: var(--color-primary-900);
+  display: flex;
+  min-height: calc(100vh - var(--portal-header-height));
+  flex-direction: column;
+  justify-content: space-between;
+  background: #0B1326;
   color: var(--bg-surface);
 }
 
+.portal-footer__section {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 56px;
+  background: var(--color-primary-900);
+}
+
+.portal-footer__watermark {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  color: rgb(255 255 255 / .03);
+  font: 900 clamp(8rem, 22vw, 22rem)/1 var(--font-heading);
+  letter-spacing: -.06em;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+}
+
 .portal-footer__inner {
-  max-width: 1280px;
+  width: 100%;
+  max-width: var(--portal-container-max);
   margin-inline: auto;
+  padding-inline: var(--portal-container-padding);
+}
+
+.portal-footer > .portal-footer__inner {
+  flex: none;
 }
 
 .portal-footer__content {
@@ -18,11 +51,15 @@
 
 .portal-footer h2 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -.055em;
   text-wrap: balance;
+}
+
+.portal-footer h2 span {
+  color: var(--color-accent-500);
 }
 
 .portal-footer__cta p {
@@ -43,14 +80,14 @@
 }
 
 .portal-footer__visual {
-  width: min(100%, 460px);
+  width: min(100%, 340px);
   justify-self: end;
   margin: 0;
 }
 
 .portal-footer__photo {
   display: block;
-  width: 92%;
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
   border: clamp(6px, .65vw, 10px) solid var(--color-accent-500);
@@ -84,67 +121,102 @@
   color: var(--color-text-muted);
 }
 
-.portal-footer__details {
+.portal-footer__top,
+.portal-footer__bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 24px;
-  margin-top: clamp(32px, 6vw, 80px);
-  padding-top: 20px;
-  border-top: 1px solid var(--border-on-dark);
+  gap: 12px 24px;
 }
 
-.portal-footer__details strong {
-  font: 800 1.25rem/1.25 var(--font-heading);
+.portal-footer__top {
+  padding: 40px 0 28px;
 }
 
-.portal-footer__details p {
-  margin: 4px 0 0;
-  color: var(--color-text-on-dark);
+.portal-footer__top a,
+.portal-footer__bottom a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.portal-footer address {
+.portal-footer__social {
+  display: flex;
+  gap: 10px;
+}
+
+.portal-footer__social a {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / .25);
+  border-radius: 10px;
+}
+
+.portal-footer__social a:hover {
+  border-color: rgb(255 255 255 / .65);
+  background: rgb(255 255 255 / .08);
+}
+
+.portal-footer__bottom {
+  padding: 20px 0;
+  border-top: 1px solid rgb(255 255 255 / .1);
+  color: #94A3B8;
+  font-size: 13px;
+}
+
+.portal-footer__bottom p {
+  margin: 0;
+}
+
+.portal-footer__bottom nav {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0 22px;
-  font-style: normal;
+  gap: 8px 24px;
 }
 
-.portal-footer address a {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  color: var(--color-text-on-dark);
-  text-underline-offset: 4px;
+.portal-footer__bottom a:hover {
+  color: var(--bg-surface);
 }
 
-.portal-footer__location,
-.portal-footer address a:is(:hover, :focus-visible) {
-  color: var(--color-accent-500);
-}
-
-.portal-footer :is(.portal-footer__button, address a):focus-visible {
+.portal-footer a:focus-visible {
   outline: 2px solid var(--color-accent-500);
   outline-offset: 3px;
 }
 
+@media (width > 1024px) {
+  .portal-footer__bottom nav {
+    margin-inline-end: max(24px, calc(84px - var(--portal-container-padding)));
+  }
+}
+
+@media (width > 1024px) and (height <= 760px) {
+  .portal-footer__section {
+    padding-bottom: 40px;
+  }
+
+  .portal-footer__top {
+    padding-block: 32px 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .portal-footer__bottom {
+    padding-bottom: max(80px, calc(72px + env(safe-area-inset-bottom)));
+  }
+}
+
 @media (max-width: 720px) {
+  .portal-footer__section {
+    padding-bottom: 36px;
+  }
+
   .portal-footer__content {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .portal-footer__visual {
-    width: min(100%, 360px);
     justify-self: center;
-  }
-}
-
-@media (max-width: 520px) {
-  .portal-footer__details,
-  .portal-footer address {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }

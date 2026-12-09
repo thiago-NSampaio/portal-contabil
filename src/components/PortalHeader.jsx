@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu01, MessageCircle01, XClose } from '@untitledui/icons';
 import { whatsappUrl } from './contact.js';
+import PortalLogo from './PortalLogo.jsx';
 import './PortalHeader.css';
 
 const navigation = [
@@ -20,7 +21,6 @@ function NavigationLinks({ activeSection, onNavigate }) {
 }
 
 export default function PortalHeader({ menuOpen, setMenuOpen }) {
-  const [pastHero, setPastHero] = useState(false);
   const [activeSection, setActiveSection] = useState('#inicio');
   const headerBar = useRef(null);
   const brand = useRef(null);
@@ -38,7 +38,6 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
       const headerHeight = headerBar.current.offsetHeight;
       const current = sections.findLast(([, section]) => section?.getBoundingClientRect().top <= headerHeight + 1);
       setActiveSection(current?.[0] ?? '#inicio');
-      setPastHero(hero.getBoundingClientRect().bottom <= headerHeight);
     }
 
     function scheduleUpdate() {
@@ -112,9 +111,12 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
     <>
       <a className="portal-skip-link" href="#conteudo" inert={menuOpen}>Pular para o conteúdo</a>
       <header className="portal-header" data-contact-surface="dark" data-menu-open={menuOpen} onKeyDown={handleKeyDown}>
-        <div ref={headerBar} className="portal-header__bar" data-scrolled={pastHero && !menuOpen}>
+        <div ref={headerBar} className="portal-header__bar">
           <a ref={brand} className="portal-header__brand" href="#inicio" aria-label="Portal Contábil" onClick={handleNavigate}>
-            Portal<span className="portal-header__brand-badge">CONTÁBIL</span>
+            <PortalLogo />
+            <span className="portal-header__wordmark">
+              Portal<span className="portal-header__brand-badge">CONTÁBIL</span>
+            </span>
           </a>
           <div className="portal-header__actions">
             <nav className="portal-header__nav" aria-label="Navegação principal">

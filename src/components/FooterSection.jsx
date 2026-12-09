@@ -1,5 +1,6 @@
 import React from 'react';
-import { MessageCircle01 } from '@untitledui/icons';
+import PortalLogo from './PortalLogo.jsx';
+import { Camera01, MessageCircle01 } from '@untitledui/icons';
 import { whatsappNumber, whatsappUrl } from './contact.js';
 import './FooterSection.css';
 
@@ -8,10 +9,12 @@ const teamPhoto = `${import.meta.env.BASE_URL}images/portal-contabil/friendly-ac
 export default function FooterSection() {
   return (
     <footer className="framed-panel portal-footer" data-contact-surface="dark">
-      <div className="portal-footer__inner">
-        <div className="portal-footer__content">
+      <section className="portal-footer__section" id="contato" aria-labelledby="footer-cta-title" tabIndex={-1}>
+        <div className="portal-footer__inner portal-footer__content">
           <div className="portal-footer__cta">
-            <h2>Pronto para colocar a contabilidade da sua empresa em dia?</h2>
+            <h2 id="footer-cta-title">
+              Pronto para colocar a contabilidade da <span>sua empresa em dia?</span>
+            </h2>
             <p>Tire suas dúvidas diretamente com nossa equipe em Manaus e descubra o melhor caminho para o seu negócio crescer com segurança.</p>
             <a className="button-cta portal-footer__button" href={whatsappUrl}>
               <MessageCircle01 width={20} height={20} aria-hidden="true" />
@@ -33,16 +36,32 @@ export default function FooterSection() {
             </figcaption>
           </figure>
         </div>
-        <div className="portal-footer__details">
-          <div>
-            <strong>Portal Contábil</strong>
-            <p>Assessoria Política e Empresarial</p>
+      </section>
+
+      <div className="portal-footer__inner">
+        <div className="portal-footer__top">
+          <a className="portal-header__brand" href="#inicio" aria-label="Portal Contábil">
+            <PortalLogo />
+            Portal Contábil
+          </a>
+          <div className="portal-footer__social">
+            <a href="https://www.instagram.com/portalcontabil_e_p/" aria-label="Instagram: @portalcontabil_e_p">
+              <Camera01 width={20} height={20} aria-hidden="true" />
+            </a>
+            <a href={whatsappUrl} aria-label={`WhatsApp: ${whatsappNumber}`}>
+              <MessageCircle01 width={20} height={20} aria-hidden="true" />
+            </a>
           </div>
-          <address>
-            <span className="portal-footer__location">Manaus, AM</span>
-            <a href="https://www.instagram.com/portalcontabil_e_p/" aria-label="Instagram: @portalcontabil_e_p">@portalcontabil_e_p</a>
-            <a href={whatsappUrl} aria-label={`WhatsApp: ${whatsappNumber}`}>{whatsappNumber}</a>
-          </address>
+        </div>
+        <div className="portal-footer__bottom">
+          <p>© 2026 Portal Contábil — Assessoria Política e Empresarial. Manaus, AM.</p>
+          <nav aria-label="Navegação do rodapé">
+            <a href="#inicio">Início</a>
+            <a href="#seguranca-fiscal">Segurança fiscal</a>
+            <a href="#servicos">Soluções</a>
+            <a href="#checklist-fiscal">Checklist fiscal</a>
+            <a href="#duvidas">Dúvidas</a>
+          </nav>
         </div>
       </div>
     </footer>
