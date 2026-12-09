@@ -1,6 +1,6 @@
 .portal-footer {
   display: flex;
-  min-height: calc(100vh - var(--portal-header-height));
+  min-height: calc(100vh - var(--portal-header-half));
   flex-direction: column;
   justify-content: space-between;
   background: #0B1326;
@@ -9,13 +9,15 @@
 
 .portal-footer__section {
   position: relative;
+  z-index: 1;
   display: grid;
   flex: 1 0 auto;
   align-items: center;
   isolation: isolate;
   overflow: hidden;
-  padding-block: 56px;
+  padding-bottom: 56px;
   background: var(--color-primary-900);
+  scroll-margin-top: var(--portal-header-half);
 }
 
 .portal-footer__watermark {
@@ -44,6 +46,7 @@
 
 .portal-footer__content {
   display: grid;
+  padding-top: 120px;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(28px, 5vw, 80px);
