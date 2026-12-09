@@ -1,5 +1,5 @@
 :root {
-  --portal-header-height: 76px;
+  --portal-header-height: 100px;
   scroll-padding-top: calc(var(--portal-header-height) + 12px);
 }
 

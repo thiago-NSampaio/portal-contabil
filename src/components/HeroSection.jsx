@@ -43,21 +43,6 @@ export default function HeroSection() {
               fetchPriority="high"
             />
           </div>
-          <figure className="portal-hero__care" id="atendimento-manaus">
-            <div className="portal-hero__care-photo">
-              <img src={`${imagePath}atendimento-whatsapp.webp`} alt="" width="392" height="282" />
-            </div>
-            <div className="portal-hero__avatars">
-              {[1, 2, 3].map((number) => (
-                <img key={number} src={`${imagePath}especialista-${number}.webp`} alt="" width="42" height="42" />
-              ))}
-            </div>
-            <figcaption>
-              <strong>Atendimento próximo em Manaus</strong>
-              {' • '}
-              <span>Regularização de CPF, CNPJ e Dívida Ativa</span>
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>
