@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { revealFooterPhoto } from './footerPhoto.js';
 import PortalLogo from './PortalLogo.jsx';
 import { Camera01, MessageCircle01 } from '@untitledui/icons';
 import { whatsappNumber, whatsappUrl } from './contact.js';
@@ -7,6 +8,9 @@ import './FooterSection.css';
 const teamPhoto = `${import.meta.env.BASE_URL}images/portal-contabil/friendly-account.jpg`;
 
 export default function FooterSection() {
+  const photo = useRef(null);
+  useEffect(() => revealFooterPhoto(photo.current), []);
+
   return (
     <footer className="framed-panel portal-footer" data-contact-surface="dark">
       <section className="portal-footer__section" id="contato" aria-labelledby="footer-cta-title" tabIndex={-1}>
@@ -21,7 +25,7 @@ export default function FooterSection() {
               <span>Falar agora pelo WhatsApp — {whatsappNumber}</span>
             </a>
           </div>
-          <figure className="portal-footer__visual">
+          <figure ref={photo} className="portal-footer__visual">
             <img
               className="portal-footer__photo"
               src={teamPhoto}
@@ -32,8 +36,8 @@ export default function FooterSection() {
             />
             <figcaption className="portal-footer__badge">
               <strong>Equipe pronta em Manaus</strong>{' '}
-              <span class="portal-footer__badge-desktop">• Atendimento rápido no WhatsApp</span>
-              <span class="portal-footer__badge-mobile">• Resposta rápida</span>
+              <span className="portal-footer__badge-desktop">• Atendimento rápido no WhatsApp</span>
+              <span className="portal-footer__badge-mobile">• Resposta rápida</span>
             </figcaption>
           </figure>
         </div>

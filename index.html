@@ -487,34 +487,22 @@
 
       .portal-hero__layout {
         display: grid;
-        grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr);
-        align-items: end;
-        gap: clamp(20px, 2.8vw, 42px);
-        padding-top: 32px;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        grid-template-areas: "copy photos" "trust photos";
+        grid-template-rows: 1fr auto;
+        column-gap: clamp(28px, 5vw, 76px);
+        padding-block: clamp(30px, 5vw, 72px);
       }
 
       .portal-hero__copy {
+        grid-area: copy;
         align-self: center;
-        padding-block: 30px 58px;
-      }
-
-      .portal-hero__eyebrow {
-        display: inline-block;
-        margin-bottom: 18px;
-        padding: 5px 10px;
-        border: 1px solid var(--color-accent-500);
-        border-radius: 6px;
-        background: var(--color-accent-500);
-        color: var(--color-primary-900);
-        font-size: 0.6875rem;
-        font-weight: 800;
-        letter-spacing: 0.055em;
       }
 
       .portal-hero__copy h1 {
-        max-width: 17ch;
+        max-width: 21ch;
         margin: 0;
-        font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+        font-size: clamp(2.35rem, 4.2vw, 4rem);
         font-weight: 800;
         line-height: 1.04;
         letter-spacing: -0.055em;
@@ -539,11 +527,13 @@
       }
 
       .portal-hero__trust {
+        grid-area: trust;
         display: flex;
         flex-wrap: wrap;
         gap: 8px 18px;
-        margin: 20px 0 0;
-        padding: 0;
+        margin: 28px 0 0;
+        padding: 16px 0 0;
+        border-top: 1px solid rgb(255 255 255 / 0.18);
         list-style: none;
         color: #e2e8f0;
         font-size: 0.8125rem;
@@ -579,122 +569,223 @@
       }
 
       .portal-hero__visual {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: end;
+        grid-area: photos;
+        position: relative;
         min-width: 0;
       }
 
       .portal-hero__portrait {
+        position: relative;
+        --hero-photo-height: clamp(420px, 40vw, 565px);
+        height: var(--hero-photo-height);
         overflow: hidden;
-        width: 100%;
-        height: clamp(420px, 39vw, 610px);
-        border: 1px solid rgb(244 180 0 / 0.25);
-        border-bottom: 0;
-        border-radius: 46% 46% 0 0 / 18% 18% 0 0;
+        border: 1px solid rgb(244 180 0 / 0.36);
+        border-radius: 32px;
+        background: var(--color-primary-900);
       }
 
-      .portal-hero__portrait img {
-        display: block;
+      .portal-hero__slide {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center 20%;
+        object-position: center 28%;
+        opacity: 0;
+        transition: opacity 0.6s ease;
       }
 
-      .portal-hero__avatars {
-        position: relative;
-        display: flex;
-        padding-inline: 6px;
-        margin-top: -19px;
+      .portal-hero__slide.is-active {
+        opacity: 1;
       }
 
-      .portal-hero__avatars img {
-        width: 38px;
-        height: 38px;
-        border: 2px solid var(--bg-surface);
-        border-radius: 50%;
-        object-fit: cover;
-        object-position: center top;
+      .portal-hero__slide:first-child {
+        object-position: center 72%;
       }
 
-      .portal-hero__avatars img + img {
-        margin-inline-start: -8px;
+      @media (prefers-reduced-motion: no-preference) {
+        .portal-hero__portrait {
+          animation: hero-notebook-reveal 1.15s ease-out both;
+        }
+
+        @keyframes hero-notebook-reveal {
+          from {
+            height: calc(var(--hero-photo-height) * 0.65);
+            filter: blur(12px);
+          }
+
+          45% {
+            filter: blur(8px);
+          }
+
+          to {
+            height: var(--hero-photo-height);
+            filter: blur(0);
+          }
+        }
+      }
+
+      @media (min-width: 901px) {
+        .portal-hero {
+          container-type: inline-size;
+          background: #14244b;
+        }
+
+        .portal-hero__layout.portal-container {
+          --hero-desktop-padding: clamp(28px, 2.75vw, 40px);
+          --hero-inline-inset: max(
+            88px,
+            calc(
+              (100% - var(--portal-container-max)) / 2 +
+                var(--portal-container-padding)
+            )
+          );
+          --hero-framed-width: min(
+            var(--portal-container-max),
+            calc(100cqi - 2 * (88px - var(--portal-container-padding)))
+          );
+          --hero-framed-photo-width: calc(
+            (
+                var(--hero-framed-width) - 2 * var(--portal-container-padding) -
+                  clamp(28px, 5vw, 76px) - var(--hero-header-menu-space, 0px)
+              ) *
+              0.475
+          );
+          width: 100%;
+          max-width: none;
+          /* Preserve the height of the previous framed photo and its top spacing. */
+          min-height: calc(
+            min(500px, var(--hero-framed-photo-width)) * 1.1 +
+              var(--hero-desktop-padding)
+          );
+          grid-template-columns: minmax(0, 1fr) 48cqi;
+          align-items: center;
+          grid-template-areas:
+            ". photos"
+            "copy photos"
+            "trust photos"
+            ". photos";
+          grid-template-rows: minmax(
+              var(--hero-desktop-padding),
+              1fr
+            ) auto auto minmax(0, 1fr);
+          padding-block: 0;
+          padding-inline: var(--hero-inline-inset) 0;
+        }
+
+        .portal-hero__trust {
+          margin-block: 20px var(--hero-desktop-padding);
+        }
+
+        .portal-hero__visual {
+          align-self: stretch;
+        }
+
+        .portal-hero__portrait {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          border-radius: 0 0 0 clamp(140px, 15vw, 220px);
+          animation: none;
+        }
+
+        .portal-hero__portrait .portal-hero__slide {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center 20%;
+        }
+        .portal-hero__portrait .portal-hero__slide:first-child {
+          object-position: center 40%;
+          transform: scaleX(-1);
+        }
+      }
+
+      @media (min-width: 901px) and (max-height: 680px) {
+        .portal-hero__layout.portal-container {
+          --hero-desktop-padding: 20px;
+        }
+
+        .portal-hero__copy h1 {
+          font-size: clamp(2rem, min(4vw, 7.2svh), 3.4rem);
+        }
+
+        .portal-hero__copy p {
+          margin-block: 12px 16px;
+        }
+
+        .portal-hero__trust {
+          margin-top: 12px;
+          padding-top: 12px;
+        }
+      }
+
+      @media (min-width: 901px) and (max-width: 1120px) {
+        .portal-hero__layout {
+          --hero-header-menu-space: 60px;
+        }
       }
 
       @media (max-width: 900px) {
         .portal-hero__layout {
+          width: 100%;
+          max-width: 700px;
           grid-template-columns: minmax(0, 1fr);
-          gap: 26px;
-        }
-
-        .portal-hero__copy {
-          padding-block: 8px 0;
-        }
-
-        .portal-hero__visual {
-          width: min(100%, 560px);
-          justify-self: start;
+          grid-template-areas: "photos" "copy" "trust";
+          grid-template-rows: auto;
+          padding-block: 20px 32px;
         }
 
         .portal-hero__portrait {
-          height: clamp(320px, 64vw, 460px);
+          --hero-photo-height: min(64vw, 250px);
+          width: 100%;
+          max-height: 250px;
+          border-radius: 64px 64px 16px 16px;
+          border-bottom: 0;
+          mask-image: linear-gradient(to bottom, black 85%, transparent);
         }
-      }
 
-      @media (max-width: 620px) {
-        .portal-hero__layout {
-          padding-top: 24px;
+        .portal-hero__copy {
+          z-index: 1;
+          margin-top: -38px;
+          text-align: center;
         }
 
-        .portal-hero__copy h1 {
-          font-size: clamp(2.2rem, 8.8vw, 3.2rem);
-          text-wrap: wrap;
+        .portal-hero__copy h1,
+        .portal-hero__copy p {
+          margin-inline: auto;
         }
 
         .portal-hero__copy p {
-          margin-block: 16px 22px;
+          margin-block: 14px 22px;
+        }
+
+        .portal-hero__cta-row {
+          justify-content: center;
+        }
+
+        .portal-hero__trust {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .portal-hero__copy h1 {
+          font-size: clamp(1.85rem, 7vw, 2.75rem);
         }
 
         .portal-hero__cta-row {
           display: grid;
+          width: min(100%, 328px);
+          margin-inline: auto;
         }
       }
 
-      @media (max-height: 500px) {
-        .portal-hero__layout {
-          align-items: start;
-          gap: 16px;
-          padding-top: 12px;
-        }
-
-        .portal-hero__copy {
-          align-self: start;
-          padding-block: 0 16px;
-        }
-
-        .portal-hero__copy h1 {
-          max-width: 24ch;
-          font-size: clamp(1.5rem, 4.4vw, 2.5rem);
-          line-height: 1.1;
-        }
-
-        .portal-hero__copy p {
-          margin-block: 10px 14px;
-        }
-
-        .portal-hero__portrait {
-          height: clamp(180px, 52vh, 260px);
-        }
-      }
-
-      @media (min-width: 901px) and (max-height: 500px) {
-        .portal-hero__layout {
-          grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-        }
-
-        .portal-hero__copy h1 {
-          font-size: clamp(1.75rem, 3.3vw, 2.25rem);
+      @media (prefers-reduced-motion: reduce) {
+        .portal-hero__slide {
+          transition: none;
         }
       }
 
@@ -1042,8 +1133,6 @@
         line-height: 1.6;
       }
 
-
-
       .audience__shortcuts {
         display: flex;
         flex-wrap: wrap;
@@ -1310,12 +1399,14 @@
 
       .portal-footer__content {
         display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        grid-template-areas: "copy photo";
         align-items: center;
         gap: 48px;
       }
 
       .portal-footer__cta {
+        grid-area: copy;
         max-width: 580px;
       }
 
@@ -1351,28 +1442,57 @@
       }
 
       .portal-footer__visual {
-        --footer-photo-size: 300px;
-        width: var(--footer-photo-size);
-        justify-self: center;
+        --footer-photo-height: clamp(310px, 28vw, 440px);
+        grid-area: photo;
+        position: relative;
+        width: 100%;
+        min-width: 0;
         margin: 0;
       }
 
       .portal-footer__photo {
         display: block;
         width: 100%;
-        height: var(--footer-photo-size);
-        border: clamp(6px, 0.65vw, 10px) solid var(--color-accent-500);
-        border-radius: 50%;
-        background: var(--bg-subtle);
+        height: var(--footer-photo-height);
+        border-radius: 0 0 0 46% / 0 0 0 48%;
+        background: var(--color-primary-900);
         object-fit: cover;
-        object-position: 61% center;
+        object-position: 61% 62%;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .portal-footer__visual.has-photo-reveal:not(.is-revealed)
+          .portal-footer__photo {
+          height: calc(var(--footer-photo-height) * 0.65);
+          filter: blur(12px);
+        }
+
+        .portal-footer__visual.is-revealed .portal-footer__photo {
+          animation: footer-photo-reveal 1.15s ease-out both;
+        }
+
+        @keyframes footer-photo-reveal {
+          from {
+            height: calc(var(--footer-photo-height) * 0.65);
+            filter: blur(12px);
+          }
+
+          45% {
+            filter: blur(8px);
+          }
+
+          to {
+            height: var(--footer-photo-height);
+            filter: blur(0);
+          }
+        }
       }
 
       .portal-footer__badge {
         position: relative;
         width: fit-content;
         max-width: 100%;
-        margin: -48px 0 0 auto;
+        margin: -38px 16px 0 auto;
         padding: 12px 16px;
         border: 1px solid var(--border-subtle);
         border-radius: 14px;
@@ -1478,10 +1598,13 @@
         }
       }
 
-      @media (max-width: 820px) {
+      @media (max-width: 1024px) {
         .portal-footer__content {
+          max-width: 700px;
           grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "photo" "copy";
           justify-items: center;
+          gap: 20px;
           text-align: center;
         }
 
@@ -1495,7 +1618,12 @@
         }
 
         .portal-footer__visual {
-          --footer-photo-size: 240px;
+          --footer-photo-height: clamp(250px, 61vw, 390px);
+        }
+
+        .portal-footer__photo {
+          border-radius: 0 0 24px 24px;
+          mask-image: linear-gradient(to bottom, black 84%, rgb(0 0 0 / 0.42));
         }
 
         .portal-footer__badge {
@@ -1896,12 +2024,12 @@
           width: 8px;
           height: 8px;
           border-radius: 99px;
-          background: #CBD5E1;
+          background: #cbd5e1;
         }
 
         .photo-carousel__dots button[aria-current="true"]::before {
           width: 24px;
-          background: #F4B400;
+          background: #f4b400;
         }
       }
 
@@ -1911,21 +2039,12 @@
         }
       }
 
-      @media (max-width: 768px) {
-        .portal-hero__portrait {
-          max-height: 240px;
-          mask-image: linear-gradient(to bottom, black 78%, transparent);
-        }
-      }
-
       .portal-footer__badge .portal-footer__badge-mobile {
         display: none;
       }
 
       @media (max-width: 768px) {
         .portal-footer__visual {
-          --footer-photo-size: 190px;
-          position: relative;
           margin-bottom: 10px;
         }
 
@@ -2092,7 +2211,7 @@
           tabindex="-1"
         >
           <div class="portal-hero__layout portal-container">
-            <div class="portal-hero__copy enter-soft">
+            <div class="portal-hero__copy">
               <h1 id="hero-title">
                 <span class="hero-highlight">Assessoria contábil</span>
                 para empresas, MEIs e entidades
@@ -2133,56 +2252,70 @@
                     <path d="M12 5v14m0 0 7-7m-7 7-7-7"></path></svg
                 ></a>
               </div>
-              <ul class="portal-hero__trust" aria-label="Segurança fiscal">
-                <li>
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    fill="none"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="m9 11.5 2 2L15.5 9m4.5 3c0 4.908-5.354 8.478-7.302 9.615-.221.129-.332.194-.488.227a1.137 1.137 0 0 1-.42 0c-.156-.034-.267-.098-.488-.227C9.354 20.478 4 16.908 4 12V7.217c0-.799 0-1.199.13-1.542a2 2 0 0 1 .548-.79c.276-.243.65-.383 1.398-.664l5.362-2.01c.208-.078.312-.117.419-.133a1 1 0 0 1 .286 0c.107.016.21.055.419.133l5.362 2.01c.748.28 1.123.421 1.398.664a2 2 0 0 1 .547.79c.131.343.131.743.131 1.542V12Z"
-                    ></path>
-                  </svg>
-                  Segurança fiscal
-                </li>
-                <li>
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    fill="none"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M20 12.5V6.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C17.72 2 16.88 2 15.2 2H8.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C4 4.28 4 5.12 4 6.8v10.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C6.28 22 7.12 22 8.8 22H12m2-11H8m2 4H8m8-8H8m6.5 12 2 2 4.5-4.5"
-                    ></path>
-                  </svg>
-                  Certidões negativas
-                </li>
-              </ul>
             </div>
             <div class="portal-hero__visual">
-              <div class="portal-hero__portrait">
+              <div class="portal-hero__portrait" aria-hidden="true">
                 <img
+                  class="portal-hero__slide is-active"
                   src="/images/portal-contabil/woman-laptop-smile.jpg"
-                  alt="Mulher sorrindo diante de um notebook"
-                  width="1920"
-                  height="2797"
+                  alt=""
                   fetchpriority="high"
+                  decoding="async"
+                />
+                <img
+                  class="portal-hero__slide"
+                  src="/images/portal-contabil/business-woman.jpeg"
+                  alt=""
+                  fetchpriority="low"
+                  decoding="async"
+                />
+                <img
+                  class="portal-hero__slide"
+                  src="/images/portal-contabil/small-business-team.jpeg"
+                  alt=""
+                  fetchpriority="low"
+                  decoding="async"
                 />
               </div>
             </div>
+            <ul class="portal-hero__trust" aria-label="Segurança fiscal">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m9 11.5 2 2L15.5 9m4.5 3c0 4.908-5.354 8.478-7.302 9.615-.221.129-.332.194-.488.227a1.137 1.137 0 0 1-.42 0c-.156-.034-.267-.098-.488-.227C9.354 20.478 4 16.908 4 12V7.217c0-.799 0-1.199.13-1.542a2 2 0 0 1 .548-.79c.276-.243.65-.383 1.398-.664l5.362-2.01c.208-.078.312-.117.419-.133a1 1 0 0 1 .286 0c.107.016.21.055.419.133l5.362 2.01c.748.28 1.123.421 1.398.664a2 2 0 0 1 .547.79c.131.343.131.743.131 1.542V12Z"
+                  ></path>
+                </svg>
+                Segurança fiscal
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 12.5V6.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C17.72 2 16.88 2 15.2 2H8.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C4 4.28 4 5.12 4 6.8v10.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C6.28 22 7.12 22 8.8 22H12m2-11H8m2 4H8m8-8H8m6.5 12 2 2 4.5-4.5"
+                  ></path>
+                </svg>
+                Certidões negativas
+              </li>
+            </ul>
           </div>
         </section>
         <section
@@ -2525,10 +2658,24 @@
                   </div>
                 </li>
               </ul>
-              <div class="photo-carousel__dots" role="group" aria-label="Cards de segurança fiscal">
-                <button type="button" aria-label="Mostrar card 1 de 3 · Segurança Fiscal &amp; Certidões" aria-current="true"></button>
-                <button type="button" aria-label="Mostrar card 2 de 3 · Economia Legal &amp; Reforma Tributária"></button>
-                <button type="button" aria-label="Mostrar card 3 de 3 · Tranquilidade no RH"></button>
+              <div
+                class="photo-carousel__dots"
+                role="group"
+                aria-label="Cards de segurança fiscal"
+              >
+                <button
+                  type="button"
+                  aria-label="Mostrar card 1 de 3 · Segurança Fiscal &amp; Certidões"
+                  aria-current="true"
+                ></button>
+                <button
+                  type="button"
+                  aria-label="Mostrar card 2 de 3 · Economia Legal &amp; Reforma Tributária"
+                ></button>
+                <button
+                  type="button"
+                  aria-label="Mostrar card 3 de 3 · Tranquilidade no RH"
+                ></button>
               </div>
             </div>
           </div>
@@ -2647,10 +2794,24 @@
                 </div>
               </li>
             </ul>
-            <div class="photo-carousel__dots" role="group" aria-label="Cards de perfis atendidos">
-              <button type="button" aria-label="Mostrar card 1 de 3 · Autônomos e MEIs" aria-current="true"></button>
-              <button type="button" aria-label="Mostrar card 2 de 3 · Pequenas, Médias e Grandes Empresas"></button>
-              <button type="button" aria-label="Mostrar card 3 de 3 · Terceiro Setor e Assessoria Política"></button>
+            <div
+              class="photo-carousel__dots"
+              role="group"
+              aria-label="Cards de perfis atendidos"
+            >
+              <button
+                type="button"
+                aria-label="Mostrar card 1 de 3 · Autônomos e MEIs"
+                aria-current="true"
+              ></button>
+              <button
+                type="button"
+                aria-label="Mostrar card 2 de 3 · Pequenas, Médias e Grandes Empresas"
+              ></button>
+              <button
+                type="button"
+                aria-label="Mostrar card 3 de 3 · Terceiro Setor e Assessoria Política"
+              ></button>
             </div>
           </div>
         </section>
@@ -3096,8 +3257,12 @@
               />
               <figcaption class="portal-footer__badge">
                 <strong>Equipe pronta em Manaus</strong>
-                <span class="portal-footer__badge-desktop">• Atendimento rápido no WhatsApp</span>
-              <span class="portal-footer__badge-mobile">• Resposta rápida</span>
+                <span class="portal-footer__badge-desktop"
+                  >• Atendimento rápido no WhatsApp</span
+                >
+                <span class="portal-footer__badge-mobile"
+                  >• Resposta rápida</span
+                >
               </figcaption>
             </figure>
           </div>
@@ -3635,19 +3800,31 @@
       function getActiveSlide(track) {
         const slideWidth = getSlideOffset(track, 1);
         if (slideWidth <= 0) return 0;
-        return Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / slideWidth)));
+        return Math.max(
+          0,
+          Math.min(
+            track.children.length - 1,
+            Math.round(track.scrollLeft / slideWidth),
+          ),
+        );
       }
 
       for (const track of document.querySelectorAll(".photo-carousel")) {
-        const dots = Array.from(track.nextElementSibling.querySelectorAll("button"));
+        const dots = Array.from(
+          track.nextElementSibling.querySelectorAll("button"),
+        );
         let activeSlide = 0;
-        track.addEventListener("scroll", () => {
-          const next = getActiveSlide(track);
-          if (next === activeSlide) return;
-          dots[activeSlide].removeAttribute("aria-current");
-          dots[next].setAttribute("aria-current", "true");
-          activeSlide = next;
-        }, { passive: true });
+        track.addEventListener(
+          "scroll",
+          () => {
+            const next = getActiveSlide(track);
+            if (next === activeSlide) return;
+            dots[activeSlide].removeAttribute("aria-current");
+            dots[next].setAttribute("aria-current", "true");
+            activeSlide = next;
+          },
+          { passive: true },
+        );
 
         dots.forEach((dot, index) => {
           dot.addEventListener("click", () => {
@@ -3655,6 +3832,50 @@
           });
         });
       }
+      function mountHeroRotation(hero) {
+        const slides = Array.from(hero.querySelectorAll(".portal-hero__slide"));
+        const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        let index = 0;
+        let timer;
+
+        function sync() {
+          clearInterval(timer);
+          if (motion.matches || document.hidden) return;
+
+          timer = setInterval(() => {
+            slides[index].classList.remove("is-active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("is-active");
+          }, 3500);
+        }
+
+        motion.addEventListener("change", sync);
+        document.addEventListener("visibilitychange", sync);
+        sync();
+        return () => {
+          clearInterval(timer);
+          motion.removeEventListener("change", sync);
+          document.removeEventListener("visibilitychange", sync);
+        };
+      }
+
+      mountHeroRotation(hero);
+      function revealFooterPhoto(figure) {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            figure.classList.add("is-revealed");
+            observer.disconnect();
+          },
+          { threshold: 0.25 },
+        );
+
+        figure.classList.add("has-photo-reveal");
+        observer.observe(figure);
+        return () => observer.disconnect();
+      }
+
+      revealFooterPhoto(footer.querySelector(".portal-footer__visual"));
     </script>
   </body>
 </html>

@@ -1,15 +1,21 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { mountHeroRotation } from './heroRotation.js';
 import { ArrowDown, FileCheck02, MessageCircle01, ShieldTick } from '@untitledui/icons';
 import { whatsappUrl } from './contact.js';
 import './HeroSection.css';
 
 const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
 
+const photos = ['woman-laptop-smile.jpg', 'business-woman.jpeg', 'small-business-team.jpeg'];
+
 export default function HeroSection() {
+  const hero = useRef(null);
+  useEffect(() => mountHeroRotation(hero.current), []);
+
   return (
-    <section className="framed-panel portal-hero" id="inicio" data-contact-surface="dark" aria-labelledby="hero-title" tabIndex={-1}>
+    <section ref={hero} className="framed-panel portal-hero" id="inicio" data-contact-surface="dark" aria-labelledby="hero-title" tabIndex={-1}>
       <div className="portal-hero__layout portal-container">
-        <div className="portal-hero__copy enter-soft">
+        <div className="portal-hero__copy">
           <h1 id="hero-title">
             <span className="hero-highlight">Assessoria contábil em Manaus</span> para empresas, MEIs e entidades
           </h1>
@@ -27,23 +33,27 @@ export default function HeroSection() {
               <ArrowDown width={18} height={18} aria-hidden="true" />
             </a>
           </div>
-          <ul className="portal-hero__trust" aria-label="Segurança fiscal">
-            <li><ShieldTick width={18} height={18} aria-hidden="true" /> Segurança fiscal</li>
-            <li><FileCheck02 width={18} height={18} aria-hidden="true" /> Certidões negativas</li>
-          </ul>
         </div>
 
         <div className="portal-hero__visual">
-          <div className="portal-hero__portrait">
-            <img
-              src={`${imagePath}woman-laptop-smile.jpg`}
-              alt="Mulher sorrindo diante de um notebook"
-              width="1920"
-              height="2797"
-              fetchPriority="high"
-            />
+          <div className="portal-hero__portrait" aria-hidden="true">
+            {photos.map((photo, index) => (
+              <img
+                key={photo}
+                className={index === 0 ? 'portal-hero__slide is-active' : 'portal-hero__slide'}
+                src={`${imagePath}${photo}`}
+                alt=""
+                fetchPriority={index === 0 ? 'high' : 'low'}
+                decoding="async"
+              />
+            ))}
           </div>
         </div>
+
+        <ul className="portal-hero__trust" aria-label="Segurança fiscal">
+          <li><ShieldTick width={18} height={18} aria-hidden="true" /> Segurança fiscal</li>
+          <li><FileCheck02 width={18} height={18} aria-hidden="true" /> Certidões negativas</li>
+        </ul>
       </div>
     </section>
   );
