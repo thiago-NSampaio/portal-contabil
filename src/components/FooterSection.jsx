@@ -26,18 +26,19 @@ export default function FooterSection() {
             </a>
           </div>
           <figure ref={photo} className="portal-footer__visual">
-            <img
-              className="portal-footer__photo"
-              src={teamPhoto}
-              alt="Profissional sorrindo e acenando com um notebook na mão"
-              width="1920"
-              height="1280"
-              loading="lazy"
-            />
+            <div className="portal-footer__portrait">
+              <img
+                className="portal-footer__photo"
+                src={teamPhoto}
+                alt="Profissional sorrindo e acenando com um notebook na mão"
+                width="1920"
+                height="1280"
+                loading="lazy"
+              />
+            </div>
             <figcaption className="portal-footer__badge">
-              <strong>Equipe pronta em Manaus</strong>{' '}
-              <span className="portal-footer__badge-desktop">• Atendimento rápido no WhatsApp</span>
-              <span className="portal-footer__badge-mobile">• Resposta rápida</span>
+              <strong>Equipe pronta em Manaus</strong>
+              <span>• Atendimento rápido no WhatsApp</span>
             </figcaption>
           </figure>
         </div>

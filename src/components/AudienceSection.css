@@ -19,58 +19,16 @@
 
 .audience__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 28px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.audience__card {
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: 24px;
-  background: var(--bg-surface);
-}
-
 .audience__card:target {
   border-color: var(--color-primary-700);
 }
-
-.audience__photo {
-  display: block;
-  width: 100%;
-  height: clamp(160px, 19vw, 280px);
-  object-fit: cover;
-  object-position: center 32%;
-  background: var(--bg-subtle);
-}
-
-.audience__copy {
-  padding: clamp(16px, 2.2vw, 30px);
-}
-
-.audience__icon {
-  width: 32px;
-  height: 32px;
-  padding: 3px;
-  border-radius: 8px;
-}
-
-.audience__copy h3 {
-  margin: 8px 0;
-  font-size: clamp(1.2rem, 2vw, 1.65rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -.03em;
-}
-
-.audience__copy p {
-  margin: 0;
-  color: var(--color-text-main);
-  line-height: 1.6;
-}
-
 
 .audience__shortcuts {
   display: flex;
@@ -91,4 +49,11 @@
 .audience__shortcuts a:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .audience__shortcuts a[data-active="true"] {
+    text-decoration-color: #F4B400;
+    text-decoration-thickness: 2px;
+  }
 }

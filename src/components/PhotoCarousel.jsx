@@ -2,16 +2,21 @@ import React, { useRef, useState } from 'react';
 import { getActiveSlide, getSlideOffset } from './photoCarousel.js';
 import './PhotoCarousel.css';
 
-export default function PhotoCarousel({ className, label, slides, children }) {
+export default function PhotoCarousel({ className, label, slides, renderShortcuts, children }) {
   const track = useRef(null);
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  function scrollToSlide(index) {
+    track.current.scrollTo({ left: getSlideOffset(track.current, index) });
+  }
 
   return (
     <>
+      {renderShortcuts?.(activeIndex, scrollToSlide)}
       <ul
         className={className + ' photo-carousel'}
         ref={track}
-        onScroll={(event) => setActiveSlide(getActiveSlide(event.currentTarget))}
+        onScroll={(event) => setActiveIndex(getActiveSlide(event.currentTarget))}
       >
         {children}
       </ul>
@@ -21,8 +26,8 @@ export default function PhotoCarousel({ className, label, slides, children }) {
             key={title}
             type="button"
             aria-label={`Mostrar card ${index + 1} de ${slides.length} · ${title}`}
-            aria-current={index === activeSlide ? 'true' : undefined}
-            onClick={() => track.current.scrollTo({ left: getSlideOffset(track.current, index) })}
+            aria-current={index === activeIndex ? 'true' : undefined}
+            onClick={() => scrollToSlide(index)}
           />
         ))}
       </div>

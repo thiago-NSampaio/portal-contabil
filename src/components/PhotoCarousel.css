@@ -2,7 +2,7 @@
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 820px) {
   ul.photo-carousel {
     display: flex;
     overflow-x: auto;
@@ -12,6 +12,7 @@
     padding: 8px 20px 16px;
     margin-inline: -20px;
     scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -33,10 +34,10 @@
   }
 
   .photo-carousel > li > img {
-    height: 170px;
+    height: 190px;
     aspect-ratio: auto;
     object-fit: cover;
-    object-position: center 25%;
+    object-position: center 20%;
   }
 
   .photo-carousel__dots {
@@ -75,7 +76,7 @@
   }
 }
 
-@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
   ul.photo-carousel {
     scroll-behavior: auto;
   }

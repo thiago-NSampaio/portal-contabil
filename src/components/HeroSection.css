@@ -183,10 +183,9 @@
     );
     width: 100%;
     max-width: none;
-    /* Preserve the height of the previous framed photo and its top spacing. */
     min-height: min(
-      calc(min(500px, var(--hero-framed-photo-width)) * 1.1 + var(--hero-desktop-padding)),
-      calc(100svh - var(--portal-header-height))
+      calc(min(500px, var(--hero-framed-photo-width)) * 1.1 + var(--hero-desktop-padding) + 144px),
+      calc(100svh - var(--portal-header-height) + 64px)
     );
     grid-template-columns: minmax(0, 1fr) 48cqi;
     align-items: center;
@@ -267,9 +266,9 @@
   }
 
   .portal-hero__portrait {
-    --hero-photo-height: min(64vw, 250px);
+    --hero-photo-height: min(76vw, 300px);
     width: 100%;
-    max-height: 250px;
+    max-height: 300px;
     border-radius: 64px 64px 16px 16px;
     border-bottom: 0;
     mask-image: linear-gradient(to bottom, black 85%, transparent);
@@ -291,7 +290,8 @@
   }
 
   .portal-hero__cta-row {
-    justify-content: center;
+    display: grid;
+    width: 100%;
   }
 
   .portal-hero__trust {
@@ -302,12 +302,6 @@
 @media (max-width: 768px) {
   .portal-hero__copy h1 {
     font-size: clamp(1.85rem, 7vw, 2.75rem);
-  }
-
-  .portal-hero__cta-row {
-    display: grid;
-    width: min(100%, 328px);
-    margin-inline: auto;
   }
 }
 
