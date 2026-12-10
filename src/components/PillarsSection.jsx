@@ -9,20 +9,20 @@ const pillars = [
   {
     title: 'Segurança Fiscal & Certidões',
     description: 'Mantenha certidões negativas em dia para participar de licitações, fechar contratos e conseguir financiamentos.',
-    image: 'business-woman.jpeg',
+    image: 'business-woman.webp',
     icon: FileCheck02,
   },
   {
     id: 'reforma-tributaria',
     title: 'Economia Legal & Reforma Tributária',
     description: 'Escolha o regime ideal (Simples Nacional, MEI, ME ou EPP) e prepare sua empresa para a transição do IBS e CBS.',
-    image: 'frendly-accountant.jpeg',
+    image: 'frendly-accountant.webp',
     icon: Calculator,
   },
   {
     title: 'Tranquilidade no RH',
     description: 'Folha de pagamento, pró-labore, 13º salário e encargos trabalhistas calculados sem erros ou atrasos.',
-    image: 'small-business-team.jpeg',
+    image: 'small-business-team.webp',
     icon: Users03,
   },
 ];

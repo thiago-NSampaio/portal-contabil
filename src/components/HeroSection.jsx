@@ -6,7 +6,7 @@ import './HeroSection.css';
 
 const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
 
-const photos = ['woman-laptop-smile.jpg', 'business-woman.jpeg', 'small-business-team.jpeg'];
+const photos = ['woman-laptop-smile.webp', 'business-woman.webp', 'small-business-team.webp'];
 
 export default function HeroSection() {
   const hero = useRef(null);

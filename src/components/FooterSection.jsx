@@ -5,7 +5,7 @@ import { Camera01, MessageCircle01 } from '@untitledui/icons';
 import { whatsappNumber, whatsappUrl } from './contact.js';
 import './FooterSection.css';
 
-const teamPhoto = `${import.meta.env.BASE_URL}images/portal-contabil/friendly-account.jpg`;
+const teamPhoto = `${import.meta.env.BASE_URL}images/portal-contabil/friendly-account.webp`;
 
 export default function FooterSection() {
   const photo = useRef(null);
@@ -31,8 +31,8 @@ export default function FooterSection() {
                 className="portal-footer__photo"
                 src={teamPhoto}
                 alt="Profissional sorrindo e acenando com um notebook na mão"
-                width="1920"
-                height="1280"
+                width="1400"
+                height="933"
                 loading="lazy"
               />
             </div>

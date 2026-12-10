@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowRight, Briefcase01, Building07, Calculator, File06, FileCheck02,
+  Briefcase01, Building07, Calculator, File06, FileCheck02,
   MessageCircle01, Users03,
 } from '@untitledui/icons';
 import { whatsappUrl } from './contact.js';
@@ -52,24 +52,15 @@ export default function ServicesSection() {
       <div className="services__inner portal-container">
         <h2 id="services-title">Soluções completas para cada fase da sua empresa.</h2>
         <ul className="services__grid">
-          {services.map(({ id, title, description, icon: Icon }) => {
-            const message = encodeURIComponent(`Olá! Gostaria de solicitar um orçamento para: ${title}.`);
-
-            return (
-              <li id={id} key={title}>
-                <a
-                  className="services__card"
-                  href={`${whatsappUrl}?text=${message}`}
-                  aria-labelledby={`service-${id}-title service-${id}-action`}
-                  aria-describedby={`service-${id}-description`}
-                >
-                  <Icon className="services__icon accent-icon" width={24} height={24} aria-hidden="true" />
-                  <h3 id={`service-${id}-title`}>{title}</h3>
-                  <p id={`service-${id}-description`}>{description}</p>
-                </a>
-              </li>
-            );
-          })}
+          {services.map(({ id, title, description, icon: Icon }) => (
+            <li id={id} key={id}>
+              <article className="services__card">
+                <Icon className="services__icon accent-icon" width={24} height={24} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            </li>
+          ))}
         </ul>
         <div className="services__contact">
           <a className="button-cta services__contact-button" href={whatsappUrl}>

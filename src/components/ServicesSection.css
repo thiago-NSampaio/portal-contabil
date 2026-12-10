@@ -4,7 +4,6 @@
   color: var(--color-primary-900);
 }
 
-.services__card:focus-visible,
 .services__contact-button:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
@@ -39,21 +38,21 @@
 
 .services__card {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr;
   justify-items: start;
   padding: clamp(18px, 2.3vw, 32px);
-  border: 1px solid var(--border-control);
-  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
   background: var(--bg-surface);
   color: var(--color-primary-900);
   text-decoration: none;
 }
 
 .services__icon {
-  width: 32px;
-  height: 32px;
-  padding: 3px;
-  border-radius: 8px;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 50%;
 }
 
 .services__card h3 {
@@ -66,24 +65,10 @@
 }
 
 .services__card p {
-  margin: 0 0 22px;
+  margin: 0;
   color: var(--color-text-main);
 }
 
-
-.services__card-action {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: .9375rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-.services__card-action svg {
-  flex: none;
-}
 
 .services__contact {
   display: flex;
@@ -95,22 +80,6 @@
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-}
-
-@media (hover: hover) {
-  .services__card:hover {
-    border-color: var(--color-primary-700);
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .services__card {
-    transition: border-color 180ms ease, transform 180ms ease;
-  }
-
-  .services__card:hover {
-    transform: translateY(-4px);
-  }
 }
 
 @media (max-width: 980px) {

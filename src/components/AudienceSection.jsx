@@ -20,7 +20,7 @@ const audiences = [
     shortcut: 'Empresas',
     title: 'Pequenas, Médias e Grandes Empresas',
     description: 'Para empresários que buscam crescer com gestão financeira organizada, suporte consultivo e redução legal de impostos.',
-    image: 'business-woman.jpeg',
+    image: 'business-woman.webp',
     icon: Building07,
   },
   {
@@ -28,7 +28,7 @@ const audiences = [
     shortcut: 'Terceiro Setor e mandatos',
     title: 'Terceiro Setor e Assessoria Política',
     description: 'Para associações, ONGs, institutos e mandatos que exigem transparência, conformidade e prestação de contas rigorosa.',
-    image: 'small-business-team.jpeg',
+    image: 'small-business-team.webp',
     icon: Users03,
   },
 ];
