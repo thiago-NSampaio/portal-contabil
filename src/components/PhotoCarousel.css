@@ -1,0 +1,82 @@
+.photo-carousel__dots {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  ul.photo-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    gap: 16px;
+    padding: 8px 20px 16px;
+    margin-inline: -20px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .photo-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Give the last card enough space to align with the other snap points. */
+  .photo-carousel::after {
+    content: "";
+    flex: 0 0 max(0px, calc(16% - 16px));
+  }
+
+  .photo-carousel > li {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .photo-carousel > li > img {
+    height: 170px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  .photo-carousel__dots {
+    display: flex;
+    justify-content: center;
+  }
+
+  .photo-carousel__dots button {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .photo-carousel__dots button:focus-visible {
+    outline: 2px solid var(--color-primary-700);
+    outline-offset: -4px;
+  }
+
+  .photo-carousel__dots button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: #CBD5E1;
+  }
+
+  .photo-carousel__dots button[aria-current="true"]::before {
+    width: 24px;
+    background: #F4B400;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  ul.photo-carousel {
+    scroll-behavior: auto;
+  }
+}

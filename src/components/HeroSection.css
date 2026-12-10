@@ -234,3 +234,10 @@
     font-size: clamp(1.75rem, 3.3vw, 2.25rem);
   }
 }
+
+@media (max-width: 768px) {
+  .portal-hero__portrait {
+    max-height: 240px;
+    mask-image: linear-gradient(to bottom, black 78%, transparent);
+  }
+}

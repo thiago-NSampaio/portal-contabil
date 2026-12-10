@@ -1,4 +1,5 @@
 import React from 'react';
+import PhotoCarousel from './PhotoCarousel.jsx';
 import { Calculator, FileCheck02, Users03 } from '@untitledui/icons';
 import './PillarsSection.css';
 
@@ -41,7 +42,7 @@ export default function PillarsSection() {
 
         <div className="pillars__collage">
           <span className="pillars__stencil text-stencil" aria-hidden="true">SEGURANÇA FISCAL</span>
-          <ul className="pillars__cards">
+          <PhotoCarousel className="pillars__cards" label="Cards de segurança fiscal" slides={pillars}>
             {pillars.map(({ id, title, description, image, icon: Icon }) => (
               <li id={id} key={title} className="pillars__card">
                 <img className="pillars__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
@@ -54,7 +55,7 @@ export default function PillarsSection() {
                 </div>
               </li>
             ))}
-          </ul>
+          </PhotoCarousel>
         </div>
       </div>
     </section>

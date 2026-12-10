@@ -32,7 +32,8 @@ export default function FooterSection() {
             />
             <figcaption className="portal-footer__badge">
               <strong>Equipe pronta em Manaus</strong>{' '}
-              <span>• Atendimento rápido no WhatsApp</span>
+              <span class="portal-footer__badge-desktop">• Atendimento rápido no WhatsApp</span>
+              <span class="portal-footer__badge-mobile">• Resposta rápida</span>
             </figcaption>
           </figure>
         </div>

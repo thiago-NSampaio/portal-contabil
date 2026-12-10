@@ -955,22 +955,17 @@
         line-height: 1.55;
       }
 
-      @media (max-width: 760px) {
-        .pillars__header,
-        .pillars__cards {
+      @media (max-width: 768px) {
+        .pillars__header {
           grid-template-columns: minmax(0, 1fr);
-        }
-
-        .pillars__cards {
-          gap: 16px;
         }
 
         .pillars__card:nth-child(2) {
           transform: none;
         }
 
-        .pillars__photo {
-          aspect-ratio: 1.7;
+        .pillars__card:last-child .pillars__photo {
+          object-position: center 25%;
         }
       }
 
@@ -1047,16 +1042,7 @@
         line-height: 1.6;
       }
 
-      @media (max-width: 760px) {
-        .audience__grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
 
-        .audience__photo {
-          height: auto;
-          aspect-ratio: 1.85;
-        }
-      }
 
       .audience__shortcuts {
         display: flex;
@@ -1594,8 +1580,8 @@
       }
 
       .briefing {
-        --atendimento-marinho: #14244B;
-        --atendimento-trilho: #E2E8F0;
+        --atendimento-marinho: #14244b;
+        --atendimento-trilho: #e2e8f0;
         width: min(540px, calc(100% - 24px));
         max-height: calc(100% - 24px);
         max-height: calc(100dvh - 24px);
@@ -1651,7 +1637,7 @@
         width: var(--progresso, 33.333%);
         height: 100%;
         border-radius: inherit;
-        background: #F4B400;
+        background: #f4b400;
         transition: width 0.35s ease;
       }
 
@@ -1692,12 +1678,15 @@
         min-height: 48px;
         margin-top: 5px;
         padding: 10px 12px;
-        border: 1.5px solid #CBD5E1;
+        border: 1.5px solid #cbd5e1;
         border-radius: 12px;
-        background: #F8FAFC;
+        background: #f8fafc;
         color: inherit;
         font: 400 1rem/1.4 var(--font-body);
-        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
       }
 
       .briefing textarea {
@@ -1729,7 +1718,7 @@
       .briefing__close:hover,
       .briefing__back:hover,
       .briefing__actions--edit .briefing__back {
-        background: #EEF2F8;
+        background: #eef2f8;
       }
 
       .briefing__actions--edit .briefing__back {
@@ -1783,7 +1772,7 @@
       }
 
       .briefing :is(input, select, textarea):focus {
-        background: #FFFFFF;
+        background: #ffffff;
       }
 
       .briefing :is(input, select, textarea):focus-visible {
@@ -1797,7 +1786,7 @@
         padding: 0 16px;
         border: 1px solid var(--atendimento-trilho);
         border-radius: 12px;
-        background: #F8FAFC;
+        background: #f8fafc;
       }
 
       .briefing__summary > div {
@@ -1809,7 +1798,7 @@
       }
 
       .briefing__summary dt {
-        color: #64748B;
+        color: #64748b;
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -1837,6 +1826,131 @@
         .briefing__back,
         .briefing :is(input, select, textarea) {
           transition: none;
+        }
+      }
+      .photo-carousel__dots {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        ul.photo-carousel {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          scroll-padding-inline: 20px;
+          gap: 16px;
+          padding: 8px 20px 16px;
+          margin-inline: -20px;
+          scroll-behavior: smooth;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+
+        .photo-carousel::-webkit-scrollbar {
+          display: none;
+        }
+
+        /* Give the last card enough space to align with the other snap points. */
+        .photo-carousel::after {
+          content: "";
+          flex: 0 0 max(0px, calc(16% - 16px));
+        }
+
+        .photo-carousel > li {
+          flex: 0 0 84%;
+          min-width: 0;
+          scroll-snap-align: start;
+        }
+
+        .photo-carousel > li > img {
+          height: 170px;
+          aspect-ratio: auto;
+          object-fit: cover;
+          object-position: center 25%;
+        }
+
+        .photo-carousel__dots {
+          display: flex;
+          justify-content: center;
+        }
+
+        .photo-carousel__dots button {
+          display: grid;
+          width: 48px;
+          height: 48px;
+          place-items: center;
+          padding: 0;
+          border: 0;
+          border-radius: 99px;
+          background: transparent;
+          cursor: pointer;
+        }
+
+        .photo-carousel__dots button:focus-visible {
+          outline: 2px solid var(--color-primary-700);
+          outline-offset: -4px;
+        }
+
+        .photo-carousel__dots button::before {
+          content: "";
+          width: 8px;
+          height: 8px;
+          border-radius: 99px;
+          background: #CBD5E1;
+        }
+
+        .photo-carousel__dots button[aria-current="true"]::before {
+          width: 24px;
+          background: #F4B400;
+        }
+      }
+
+      @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+        ul.photo-carousel {
+          scroll-behavior: auto;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .portal-hero__portrait {
+          max-height: 240px;
+          mask-image: linear-gradient(to bottom, black 78%, transparent);
+        }
+      }
+
+      .portal-footer__badge .portal-footer__badge-mobile {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .portal-footer__visual {
+          --footer-photo-size: 190px;
+          position: relative;
+          margin-bottom: 10px;
+        }
+
+        .portal-footer__badge {
+          width: max-content;
+          max-width: calc(100vw - 40px);
+          margin: -26px 0 0;
+          inset-inline-start: 50%;
+          transform: translateX(-50%);
+          padding: 9px 14px;
+          border-radius: 999px;
+          text-align: center;
+        }
+
+        .portal-footer__badge strong {
+          display: inline;
+          margin: 0;
+        }
+
+        .portal-footer__badge .portal-footer__badge-desktop {
+          display: none;
+        }
+
+        .portal-footer__badge .portal-footer__badge-mobile {
+          display: inline;
         }
       }
     </style>
@@ -1980,9 +2094,7 @@
           <div class="portal-hero__layout portal-container">
             <div class="portal-hero__copy enter-soft">
               <h1 id="hero-title">
-                <span class="hero-highlight"
-                  >Assessoria contábil em Manaus</span
-                >
+                <span class="hero-highlight">Assessoria contábil</span>
                 para empresas, MEIs e entidades
               </h1>
               <p>
@@ -2318,7 +2430,7 @@
               <span class="pillars__stencil text-stencil" aria-hidden="true"
                 >SEGURANÇA FISCAL</span
               >
-              <ul class="pillars__cards">
+              <ul class="pillars__cards photo-carousel">
                 <li class="pillars__card">
                   <img
                     class="pillars__photo"
@@ -2413,6 +2525,11 @@
                   </div>
                 </li>
               </ul>
+              <div class="photo-carousel__dots" role="group" aria-label="Cards de segurança fiscal">
+                <button type="button" aria-label="Mostrar card 1 de 3 · Segurança Fiscal &amp; Certidões" aria-current="true"></button>
+                <button type="button" aria-label="Mostrar card 2 de 3 · Economia Legal &amp; Reforma Tributária"></button>
+                <button type="button" aria-label="Mostrar card 3 de 3 · Tranquilidade no RH"></button>
+              </div>
             </div>
           </div>
         </section>
@@ -2430,7 +2547,7 @@
               ><a href="#publico-empresas">Empresas</a
               ><a href="#publico-terceiro-setor">Terceiro Setor e mandatos</a>
             </nav>
-            <ul class="audience__grid">
+            <ul class="audience__grid photo-carousel">
               <li class="audience__card" id="publico-mei" tabindex="-1">
                 <img
                   class="audience__photo"
@@ -2530,6 +2647,11 @@
                 </div>
               </li>
             </ul>
+            <div class="photo-carousel__dots" role="group" aria-label="Cards de perfis atendidos">
+              <button type="button" aria-label="Mostrar card 1 de 3 · Autônomos e MEIs" aria-current="true"></button>
+              <button type="button" aria-label="Mostrar card 2 de 3 · Pequenas, Médias e Grandes Empresas"></button>
+              <button type="button" aria-label="Mostrar card 3 de 3 · Terceiro Setor e Assessoria Política"></button>
+            </div>
           </div>
         </section>
         <section
@@ -2974,7 +3096,8 @@
               />
               <figcaption class="portal-footer__badge">
                 <strong>Equipe pronta em Manaus</strong>
-                <span>• Atendimento rápido no WhatsApp</span>
+                <span class="portal-footer__badge-desktop">• Atendimento rápido no WhatsApp</span>
+              <span class="portal-footer__badge-mobile">• Resposta rápida</span>
               </figcaption>
             </figure>
           </div>
@@ -3101,8 +3224,14 @@
           </button>
         </header>
         <div class="briefing__progress">
-          <div class="briefing__track" role="progressbar" aria-label="Progresso do atendimento"
-            aria-valuemin="0" aria-valuemax="3" aria-valuenow="1">
+          <div
+            class="briefing__track"
+            role="progressbar"
+            aria-label="Progresso do atendimento"
+            aria-valuemin="0"
+            aria-valuemax="3"
+            aria-valuenow="1"
+          >
             <span class="briefing__fill"></span>
           </div>
           <span aria-live="polite">Etapa 1 de 3</span>
@@ -3150,8 +3279,17 @@
                 <option>Terceiro Setor ou assessoria política</option>
                 <option>Preciso de orientação para escolher</option>
               </select>
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
-                fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
                 <path d="m6 9 6 6 6-6"></path>
               </svg>
             </span>
@@ -3176,8 +3314,17 @@
                 <option>Nos próximos 90 dias</option>
                 <option>Sem prazo definido</option>
               </select>
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
-                fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
                 <path d="m6 9 6 6 6-6"></path>
               </svg>
             </span>
@@ -3186,7 +3333,9 @@
             <button class="briefing__back" type="button" data-briefing-go="1">
               Voltar
             </button>
-            <button class="button-cta" type="submit">Revisar solicitação</button>
+            <button class="button-cta" type="submit">
+              Revisar solicitação
+            </button>
           </div>
         </form>
         <div data-briefing-step="3" hidden>
@@ -3402,7 +3551,10 @@
         });
         briefingTitle.textContent = briefingTitles[step - 1];
         briefingProgress.setAttribute("aria-valuenow", step);
-        briefingProgress.style.setProperty("--progresso", (step / 3) * 100 + "%");
+        briefingProgress.style.setProperty(
+          "--progresso",
+          (step / 3) * 100 + "%",
+        );
         briefingStatus.textContent = "Etapa " + step + " de 3";
         briefing.scrollTop = 0;
         const field = briefingSteps[step - 1].querySelector("input, select");
@@ -3475,6 +3627,34 @@
         send.href = url.href;
         showBriefingStep(3);
       });
+      function getSlideOffset(track, index) {
+        const first = track.children[0].getBoundingClientRect();
+        return track.children[index].getBoundingClientRect().left - first.left;
+      }
+
+      function getActiveSlide(track) {
+        const slideWidth = getSlideOffset(track, 1);
+        if (slideWidth <= 0) return 0;
+        return Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / slideWidth)));
+      }
+
+      for (const track of document.querySelectorAll(".photo-carousel")) {
+        const dots = Array.from(track.nextElementSibling.querySelectorAll("button"));
+        let activeSlide = 0;
+        track.addEventListener("scroll", () => {
+          const next = getActiveSlide(track);
+          if (next === activeSlide) return;
+          dots[activeSlide].removeAttribute("aria-current");
+          dots[next].setAttribute("aria-current", "true");
+          activeSlide = next;
+        }, { passive: true });
+
+        dots.forEach((dot, index) => {
+          dot.addEventListener("click", () => {
+            track.scrollTo({ left: getSlideOffset(track, index) });
+          });
+        });
+      }
     </script>
   </body>
 </html>

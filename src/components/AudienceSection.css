@@ -71,16 +71,6 @@
   line-height: 1.6;
 }
 
-@media (max-width: 760px) {
-  .audience__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .audience__photo {
-    height: auto;
-    aspect-ratio: 1.85;
-  }
-}
 
 .audience__shortcuts {
   display: flex;

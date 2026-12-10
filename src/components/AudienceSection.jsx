@@ -1,4 +1,5 @@
 import React from 'react';
+import PhotoCarousel from './PhotoCarousel.jsx';
 import { Briefcase01, Building07, Users03 } from '@untitledui/icons';
 import './AudienceSection.css';
 
@@ -41,7 +42,7 @@ export default function AudienceSection() {
             <a key={id} href={`#publico-${id}`}>{shortcut}</a>
           ))}
         </nav>
-        <ul className="audience__grid">
+        <PhotoCarousel className="audience__grid" label="Cards de perfis atendidos" slides={audiences}>
           {audiences.map(({ id, title, description, image, icon: Icon }) => (
             <li className="audience__card" id={`publico-${id}`} key={id} tabIndex={-1}>
               <img className="audience__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
@@ -52,7 +53,7 @@ export default function AudienceSection() {
               </div>
             </li>
           ))}
-        </ul>
+        </PhotoCarousel>
       </div>
     </section>
   );

@@ -127,21 +127,16 @@
   line-height: 1.55;
 }
 
-@media (max-width: 760px) {
-  .pillars__header,
-  .pillars__cards {
+@media (max-width: 768px) {
+  .pillars__header {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pillars__cards {
-    gap: 16px;
   }
 
   .pillars__card:nth-child(2) {
     transform: none;
   }
 
-  .pillars__photo {
-    aspect-ratio: 1.7;
+  .pillars__card:last-child .pillars__photo {
+    object-position: center 25%;
   }
 }
