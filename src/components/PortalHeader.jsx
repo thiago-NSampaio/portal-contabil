@@ -6,8 +6,8 @@ import './PortalHeader.css';
 
 const navigation = [
   ['Início', '#inicio'],
-  ['Segurança fiscal', '#seguranca-fiscal'],
   ['Soluções', '#servicos'],
+  ['Segurança fiscal', '#seguranca-fiscal'],
   ['Checklist fiscal', '#checklist-fiscal'],
   ['Dúvidas', '#duvidas'],
 ];
@@ -22,6 +22,7 @@ function NavigationLinks({ activeSection, onNavigate }) {
 
 export default function PortalHeader({ menuOpen, setMenuOpen }) {
   const [activeSection, setActiveSection] = useState('#inicio');
+  const [overDarkSection, setOverDarkSection] = useState(false);
   const headerBar = useRef(null);
   const brand = useRef(null);
   const menuToggle = useRef(null);
@@ -31,12 +32,15 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
   useEffect(() => {
     const sections = navigation.map(([, href]) => [href, document.querySelector(href)]);
     const hero = sections[0][1];
+    const footer = document.querySelector('.portal-footer');
     let frame = 0;
 
     function updateHeader() {
       frame = 0;
       const headerHeight = headerBar.current.offsetHeight;
       const current = sections.findLast(([, section]) => section?.getBoundingClientRect().top <= headerHeight + 1);
+      setOverDarkSection(hero.getBoundingClientRect().bottom >= headerHeight ||
+        footer.getBoundingClientRect().top <= 0);
       setActiveSection(current?.[0] ?? '#inicio');
     }
 
@@ -49,6 +53,7 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
     window.addEventListener('resize', scheduleUpdate);
     const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(hero);
+    observer.observe(document.body);
     observer.observe(headerBar.current);
 
     return () => {
@@ -62,7 +67,7 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
   useEffect(() => {
     if (!menuOpen) return;
 
-    const desktop = window.matchMedia('(width > 1024px)');
+    const desktop = window.matchMedia('(width > 1120px)');
     function closeOnDesktop() {
       if (desktop.matches) {
         setMenuOpen(false);
@@ -110,8 +115,8 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
   return (
     <>
       <a className="portal-skip-link" href="#conteudo" inert={menuOpen}>Pular para o conteúdo</a>
-      <header className="portal-header" data-contact-surface="dark" data-menu-open={menuOpen} onKeyDown={handleKeyDown}>
-        <div ref={headerBar} className="portal-header__bar">
+      <header className="portal-header" data-contact-surface="dark" data-menu-open={menuOpen} data-translucent={overDarkSection && !menuOpen} onKeyDown={handleKeyDown}>
+        <div ref={headerBar} className="portal-header__bar portal-container">
           <a ref={brand} className="portal-header__brand" href="#inicio" aria-label="Portal Contábil" onClick={handleNavigate}>
             <PortalLogo />
             <span className="portal-header__wordmark">

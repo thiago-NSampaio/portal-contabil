@@ -16,9 +16,9 @@ export default function ChecklistSection() {
 
   return (
     <section className="framed-panel fiscal-checklist" id="checklist-fiscal" data-contact-surface="dark" aria-labelledby="checklist-title" tabIndex={-1}>
-      <div className="fiscal-checklist__inner">
+      <div className="fiscal-checklist__inner portal-container">
         <div className="fiscal-checklist__intro">
-          <h2 id="checklist-title">Sua empresa está 100% protegida contra multas e bloqueios?</h2>
+          <h2 id="checklist-title">Veja o que está em dia na sua empresa</h2>
         </div>
         <div className="fiscal-checklist__body">
           <div className="fiscal-checklist__summary">
@@ -50,7 +50,7 @@ export default function ChecklistSection() {
           </ul>
           <a className="button-cta fiscal-checklist__cta" href={whatsappUrl}>
             <MessageCircle01 width={20} height={20} aria-hidden="true" />
-            Solicitar análise da minha situação
+            Solicitar análise
           </a>
         </div>
       </div>

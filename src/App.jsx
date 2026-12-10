@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import AudienceSection from './components/AudienceSection.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import PortalHeader from './components/PortalHeader.jsx';
 import PillarsSection from './components/PillarsSection.jsx';
@@ -17,8 +18,9 @@ export default function App() {
       <div inert={menuOpen}>
         <main className="portal-main" id="conteudo" tabIndex={-1}>
           <HeroSection />
-          <PillarsSection />
           <ServicesSection />
+          <PillarsSection />
+          <AudienceSection />
           <ChecklistSection />
           <FaqSection />
         </main>

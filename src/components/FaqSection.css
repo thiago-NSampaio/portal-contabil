@@ -1,5 +1,5 @@
 .faq {
-  padding: clamp(36px, 6vw, 88px) clamp(18px, 5vw, 72px);
+  padding-block: clamp(36px, 6vw, 88px);
   background: var(--bg-surface);
   color: var(--color-primary-900);
 }
@@ -8,8 +8,6 @@
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: clamp(24px, 6vw, 88px);
-  max-width: 1280px;
-  margin-inline: auto;
 }
 
 .faq h2 {
@@ -58,7 +56,7 @@
 }
 
 .faq__question:focus-visible {
-  outline: 2px solid var(--color-primary-700);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
 
@@ -86,4 +84,12 @@
   .faq__inner {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.faq__question[aria-expanded='true'] {
+  background: var(--bg-subtle);
+}
+
+.faq__question:active {
+  background: var(--color-accent-soft);
 }

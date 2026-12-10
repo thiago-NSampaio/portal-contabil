@@ -1,8 +1,6 @@
 :root {
   --portal-header-height: 80px;
   --portal-header-half: calc(var(--portal-header-height) / 2);
-  --portal-container-max: 1200px;
-  --portal-container-padding: 32px;
 }
 
 html:has(.portal-header[data-menu-open='true']) {
@@ -10,7 +8,8 @@ html:has(.portal-header[data-menu-open='true']) {
 }
 
 .portal-main,
-.portal-main > section[id]:not(#inicio) {
+section[id],
+.portal-main li[id] {
   scroll-margin-top: var(--portal-header-height);
 }
 
@@ -35,7 +34,6 @@ html:has(.portal-header[data-menu-open='true']) {
 }
 
 .portal-header {
-  --header-inset: max(var(--portal-container-padding), calc((100% - var(--portal-container-max)) / 2 + var(--portal-container-padding)));
   position: fixed;
   z-index: 100;
   inset: 0 0 auto;
@@ -49,8 +47,14 @@ html:has(.portal-header[data-menu-open='true']) {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-inline: var(--header-inset);
+}
+
+.portal-header {
   border-bottom: 1px solid rgb(255 255 255 / .08);
+  background: var(--color-primary-900);
+}
+
+.portal-header[data-translucent='true'] {
   background: rgb(11 19 38 / .72);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -62,7 +66,7 @@ html:has(.portal-header[data-menu-open='true']) {
 }
 
 .portal-header :is(a, button):focus-visible {
-  outline: 2px solid var(--color-accent-500);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -160,7 +164,7 @@ html:has(.portal-header[data-menu-open='true']) {
   display: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .portal-header__nav {
     display: none;
   }
@@ -205,12 +209,17 @@ html:has(.portal-header[data-menu-open='true']) {
     align-items: flex-start;
     justify-content: center;
     gap: 32px;
-    padding: 28px var(--header-inset) max(36px, env(safe-area-inset-bottom));
+    padding: 28px var(--portal-container-padding) max(36px, env(safe-area-inset-bottom));
   }
 
   .portal-header__mobile-nav {
     width: 100%;
     border-top: 1px solid var(--border-on-dark);
+  }
+
+  .portal-header__mobile-nav a[aria-current] {
+    text-decoration: underline 2px var(--color-accent-500);
+    text-underline-offset: .2em;
   }
 
   .portal-header__mobile-nav a {

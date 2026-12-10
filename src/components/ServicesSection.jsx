@@ -1,15 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowRight, Briefcase01, Building07, Calculator, File06, FileCheck02,
-  MessageCircle01, PauseCircle, PlayCircle, Users03,
+  MessageCircle01, Users03,
 } from '@untitledui/icons';
 import { whatsappUrl } from './contact.js';
 import './ServicesSection.css';
-
-const marqueeLines = [
-  'ABERTURA DE EMPRESAS • SIMPLES NACIONAL • REGULARIZAÇÃO DE CNPJ • DÍVIDA ATIVA •',
-  'IMPOSTO DE RENDA • DEPARTAMENTO PESSOAL • MIGRAÇÃO MEI PARA ME • TERCEIRO SETOR •',
-];
 
 const services = [
   {
@@ -19,16 +14,19 @@ const services = [
     icon: Building07,
   },
   {
+    id: 'gestao-contabil',
     title: 'Gestão Contábil e Fiscal',
     description: 'Conciliação bancária, inventário, balanços, apuração de impostos e planejamento tributário.',
     icon: Calculator,
   },
   {
+    id: 'departamento-pessoal',
     title: 'Departamento Pessoal e RH',
     description: 'Admissões, folha de pagamento, pró-labore, distribuição de lucros, férias, 13º e eSocial.',
     icon: Users03,
   },
   {
+    id: 'regularizacao',
     title: 'Regularização e Dívida Ativa',
     description: 'Diagnóstico e resolução de pendências no CPF e CNPJ, negociação de parcelamentos e saída da Dívida Ativa.',
     icon: FileCheck02,
@@ -48,13 +46,10 @@ const services = [
 ];
 
 export default function ServicesSection() {
-  const [paused, setPaused] = useState(false);
-  const MotionIcon = paused ? PlayCircle : PauseCircle;
-
   return (
     <section className="framed-panel services" id="servicos" aria-labelledby="services-title" tabIndex={-1}>
 
-      <div className="services__inner">
+      <div className="services__inner portal-container">
         <h2 id="services-title">Soluções completas para cada fase da sua empresa.</h2>
         <ul className="services__grid">
           {services.map(({ id, title, description, icon: Icon }) => {
@@ -65,11 +60,12 @@ export default function ServicesSection() {
                 <a
                   className="services__card"
                   href={`${whatsappUrl}?text=${message}`}
-                  aria-label={`Solicitar orçamento: ${title}`}
+                  aria-labelledby={`service-${id}-title service-${id}-action`}
+                  aria-describedby={`service-${id}-description`}
                 >
                   <Icon className="services__icon accent-icon" width={24} height={24} aria-hidden="true" />
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <h3 id={`service-${id}-title`}>{title}</h3>
+                  <p id={`service-${id}-description`}>{description}</p>
                 </a>
               </li>
             );

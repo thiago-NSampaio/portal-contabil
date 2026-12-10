@@ -1,12 +1,10 @@
 .pillars {
-  padding: clamp(36px, 6vw, 88px) clamp(18px, 5vw, 72px);
+  padding-block: clamp(36px, 6vw, 88px);
   background: var(--bg-page);
   color: var(--color-primary-900);
 }
 
 .pillars__inner {
-  max-width: 1280px;
-  margin-inline: auto;
 }
 
 .pillars__header {

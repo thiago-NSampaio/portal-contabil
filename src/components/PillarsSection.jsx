@@ -8,20 +8,20 @@ const pillars = [
   {
     title: 'Segurança Fiscal & Certidões',
     description: 'Mantenha certidões negativas em dia para participar de licitações, fechar contratos e conseguir financiamentos.',
-    image: 'escritorio-contabil.webp',
+    image: 'business-woman.jpeg',
     icon: FileCheck02,
   },
   {
     id: 'reforma-tributaria',
     title: 'Economia Legal & Reforma Tributária',
     description: 'Escolha o regime ideal (Simples Nacional, MEI, ME ou EPP) e prepare sua empresa para a transição do IBS e CBS.',
-    image: 'planejamento-tributario.webp',
+    image: 'frendly-accountant.jpeg',
     icon: Calculator,
   },
   {
     title: 'Tranquilidade no RH',
     description: 'Folha de pagamento, pró-labore, 13º salário e encargos trabalhistas calculados sem erros ou atrasos.',
-    image: 'gestao-de-equipe.webp',
+    image: 'small-business-team.jpeg',
     icon: Users03,
   },
 ];
@@ -29,7 +29,7 @@ const pillars = [
 export default function PillarsSection() {
   return (
     <section className="framed-panel pillars" id="seguranca-fiscal" aria-labelledby="pillars-title" tabIndex={-1}>
-      <div className="pillars__inner">
+      <div className="pillars__inner portal-container">
         <header className="pillars__header">
           <span className="pillars__badge">ASSESSORIA CONTÁBIL EM MANAUS</span>
           <h2 id="pillars-title">Deixe a complexidade tributária com quem entende do assunto.</h2>

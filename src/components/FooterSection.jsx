@@ -10,7 +10,7 @@ export default function FooterSection() {
   return (
     <footer className="framed-panel portal-footer" data-contact-surface="dark">
       <section className="portal-footer__section" id="contato" aria-labelledby="footer-cta-title" tabIndex={-1}>
-        <div className="portal-footer__inner portal-footer__content">
+        <div className="portal-footer__inner portal-container portal-footer__content">
           <div className="portal-footer__cta">
             <h2 id="footer-cta-title">
               Pronto para colocar a contabilidade da <span>sua empresa em dia?</span>
@@ -38,7 +38,7 @@ export default function FooterSection() {
         </div>
       </section>
 
-      <div className="portal-footer__inner">
+      <div className="portal-footer__inner portal-container portal-footer__base">
         <div className="portal-footer__top">
           <a className="portal-header__brand" href="#inicio" aria-label="Portal Contábil">
             <PortalLogo />
@@ -57,8 +57,8 @@ export default function FooterSection() {
           <p>© 2026 Portal Contábil — Assessoria Política e Empresarial. Manaus, AM.</p>
           <nav aria-label="Navegação do rodapé">
             <a href="#inicio">Início</a>
-            <a href="#seguranca-fiscal">Segurança fiscal</a>
             <a href="#servicos">Soluções</a>
+            <a href="#seguranca-fiscal">Segurança fiscal</a>
             <a href="#checklist-fiscal">Checklist fiscal</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>

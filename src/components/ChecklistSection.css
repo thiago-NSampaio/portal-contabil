@@ -1,5 +1,5 @@
 .fiscal-checklist {
-  padding: clamp(36px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  padding-block: clamp(36px, 6vw, 88px);
   background: var(--color-primary-900);
   color: var(--bg-surface);
 }
@@ -9,8 +9,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   gap: clamp(26px, 6vw, 88px);
   align-items: start;
-  max-width: 1280px;
-  margin-inline: auto;
 }
 
 .fiscal-checklist__intro::before {
@@ -82,7 +80,7 @@
 
 .fiscal-checklist__item:has(input:focus-visible),
 .fiscal-checklist__cta:focus-visible {
-  outline: 2px solid var(--color-accent-500);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 

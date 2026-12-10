@@ -1594,6 +1594,8 @@
       }
 
       .briefing {
+        --atendimento-marinho: #14244B;
+        --atendimento-trilho: #E2E8F0;
         width: min(540px, calc(100% - 24px));
         max-height: calc(100% - 24px);
         max-height: calc(100dvh - 24px);
@@ -1601,13 +1603,14 @@
         border: 1px solid var(--border-subtle);
         border-radius: 24px;
         background: var(--bg-surface);
-        color: var(--color-primary-900);
-        box-shadow: 0 24px 80px rgb(15 35 66 / 0.24);
+        color: var(--atendimento-marinho);
+        box-shadow: 0 24px 48px -12px rgba(11, 19, 38, 0.35);
         overscroll-behavior: contain;
       }
 
       .briefing::backdrop {
-        background: rgb(15 35 66 / 0.68);
+        background: rgba(11, 19, 38, 0.65);
+        backdrop-filter: blur(6px);
       }
 
       .briefing__panel {
@@ -1625,32 +1628,31 @@
       .briefing__top {
         justify-content: space-between;
       }
-      .briefing__top p {
+      .briefing .briefing__top p {
+        color: var(--atendimento-marinho);
         font-weight: 700;
       }
+
       .briefing__progress {
         font-size: 0.875rem;
+        font-weight: 600;
       }
 
-      .briefing__progress progress {
+      .briefing__track {
         flex: 1;
-        min-width: 0;
         height: 8px;
-        appearance: none;
         overflow: hidden;
-        border: 0;
-        border-radius: 99px;
-        background: var(--bg-subtle);
+        border-radius: 999px;
+        background: var(--atendimento-trilho);
       }
 
-      .briefing__progress progress::-webkit-progress-bar {
-        background: var(--bg-subtle);
-      }
-      .briefing__progress progress::-webkit-progress-value {
-        background: var(--color-primary-700);
-      }
-      .briefing__progress progress::-moz-progress-bar {
-        background: var(--color-primary-700);
+      .briefing__fill {
+        display: block;
+        width: var(--progresso, 33.333%);
+        height: 100%;
+        border-radius: inherit;
+        background: #F4B400;
+        transition: width 0.35s ease;
       }
 
       .briefing h2 {
@@ -1690,11 +1692,12 @@
         min-height: 48px;
         margin-top: 5px;
         padding: 10px 12px;
-        border: 1px solid var(--border-control);
-        border-radius: 10px;
-        background: var(--bg-surface);
+        border: 1.5px solid #CBD5E1;
+        border-radius: 12px;
+        background: #F8FAFC;
         color: inherit;
         font: 400 1rem/1.4 var(--font-body);
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       }
 
       .briefing textarea {
@@ -1715,46 +1718,126 @@
         padding: 8px 12px;
         border: 0;
         border-radius: 999px;
-        background: var(--bg-subtle);
-        color: var(--color-primary-900);
+        background: transparent;
+        color: var(--atendimento-marinho);
         font: inherit;
+        font-weight: 600;
         cursor: pointer;
+        transition: background-color 0.2s ease;
       }
 
       .briefing__close:hover,
-      .briefing__back:hover {
-        background: var(--border-subtle);
+      .briefing__back:hover,
+      .briefing__actions--edit .briefing__back {
+        background: #EEF2F8;
       }
 
-      .briefing :focus-visible {
-        outline: 2px solid var(--color-primary-700);
-        outline-offset: 2px;
+      .briefing__actions--edit .briefing__back {
+        font-size: 0.875rem;
+      }
+
+      .briefing__actions--edit .briefing__back:hover {
+        background: var(--atendimento-trilho);
+      }
+
+      .briefing__actions--between {
+        justify-content: space-between;
+      }
+
+      .briefing__actions--edit {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+
+      .briefing__select {
+        position: relative;
+        display: block;
+      }
+
+      .briefing__select select {
+        appearance: none;
+        padding-inline-end: 40px;
+      }
+
+      .briefing__select svg {
+        position: absolute;
+        inset-inline-end: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+
+      .briefing .button-cta {
+        outline: none;
+        background: var(--color-cta-500);
+        color: var(--atendimento-marinho);
+      }
+
+      .briefing .button-cta:hover {
+        background: var(--color-cta-600);
+      }
+
+      .briefing :is(button, a):focus-visible {
+        outline: 2px solid var(--atendimento-marinho);
+        outline-offset: 3px;
+      }
+
+      .briefing :is(input, select, textarea):focus {
+        background: #FFFFFF;
+      }
+
+      .briefing :is(input, select, textarea):focus-visible {
+        border-color: var(--atendimento-marinho);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(20, 36, 75, 0.12);
       }
 
       .briefing__summary {
-        display: grid;
-        gap: 10px;
         margin: 0 0 14px;
-        padding: 14px;
-        border: 1px solid var(--border-subtle);
+        padding: 0 16px;
+        border: 1px solid var(--atendimento-trilho);
         border-radius: 12px;
-        background: var(--bg-page);
+        background: #F8FAFC;
+      }
+
+      .briefing__summary > div {
+        padding-block: 10px;
+      }
+
+      .briefing__summary > div + div {
+        border-top: 1px solid var(--atendimento-trilho);
       }
 
       .briefing__summary dt {
-        font-size: 0.875rem;
-        font-weight: 700;
+        color: #64748B;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
+
       .briefing__summary dd {
-        margin: 0;
+        margin: 3px 0 0;
+        color: var(--atendimento-marinho);
         overflow-wrap: anywhere;
         white-space: pre-wrap;
       }
+
       .briefing__send {
         width: 100%;
+        min-height: 52px;
         margin: 10px 0;
         text-decoration: none;
         text-align: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .briefing__fill,
+        .briefing__close,
+        .briefing__back,
+        .briefing :is(input, select, textarea) {
+          transition: none;
+        }
       }
     </style>
   </head>
@@ -2863,7 +2946,7 @@
                   aria-haspopup="dialog"
                   aria-controls="briefing"
                 >
-                  Preparar briefing
+                  Solicitar atendimento
                   <svg
                     viewBox="0 0 24 24"
                     width="20"
@@ -2996,11 +3079,11 @@
     <dialog id="briefing" class="briefing" aria-labelledby="briefing-title">
       <div class="briefing__panel">
         <header class="briefing__top">
-          <p>Briefing rápido</p>
+          <p>Atendimento rápido</p>
           <button
             type="button"
             class="briefing__close"
-            aria-label="Fechar briefing"
+            aria-label="Fechar atendimento"
           >
             <svg
               viewBox="0 0 24 24"
@@ -3018,11 +3101,10 @@
           </button>
         </header>
         <div class="briefing__progress">
-          <progress
-            max="3"
-            value="1"
-            aria-label="Progresso do briefing"
-          ></progress>
+          <div class="briefing__track" role="progressbar" aria-label="Progresso do atendimento"
+            aria-valuemin="0" aria-valuemax="3" aria-valuenow="1">
+            <span class="briefing__fill"></span>
+          </div>
           <span aria-live="polite">Etapa 1 de 3</span>
         </div>
         <h2 id="briefing-title" tabindex="-1">Seus dados de contato</h2>
@@ -3056,17 +3138,23 @@
         <form data-briefing-step="2" hidden>
           <label
             >Qual serviço você procura?
-            <select name="servico" required>
-              <option value="">Selecione um serviço</option>
-              <option>Abertura, alteração ou baixa de empresa</option>
-              <option>Gestão contábil e fiscal</option>
-              <option>Departamento pessoal e RH</option>
-              <option>Regularização e Dívida Ativa</option>
-              <option>MEI ou migração para ME</option>
-              <option>Imposto de Renda</option>
-              <option>Terceiro Setor ou assessoria política</option>
-              <option>Preciso de orientação para escolher</option>
-            </select>
+            <span class="briefing__select">
+              <select name="servico" required>
+                <option value="">Selecione um serviço</option>
+                <option>Abertura, alteração ou baixa de empresa</option>
+                <option>Gestão contábil e fiscal</option>
+                <option>Departamento pessoal e RH</option>
+                <option>Regularização e Dívida Ativa</option>
+                <option>MEI ou migração para ME</option>
+                <option>Imposto de Renda</option>
+                <option>Terceiro Setor ou assessoria política</option>
+                <option>Preciso de orientação para escolher</option>
+              </select>
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
+                fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
           </label>
           <label
             >Como podemos ajudar?
@@ -3080,24 +3168,30 @@
           </label>
           <label
             >Prazo <small>(opcional)</small>
-            <select name="prazo">
-              <option value="">Selecione se houver um prazo</option>
-              <option>Nesta semana</option>
-              <option>Nos próximos 30 dias</option>
-              <option>Nos próximos 90 dias</option>
-              <option>Sem prazo definido</option>
-            </select>
+            <span class="briefing__select">
+              <select name="prazo">
+                <option value="">Selecione se houver um prazo</option>
+                <option>Nesta semana</option>
+                <option>Nos próximos 30 dias</option>
+                <option>Nos próximos 90 dias</option>
+                <option>Sem prazo definido</option>
+              </select>
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
+                fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
           </label>
-          <div class="briefing__actions">
+          <div class="briefing__actions briefing__actions--between">
             <button class="briefing__back" type="button" data-briefing-go="1">
               Voltar
             </button>
-            <button class="button-cta" type="submit">Revisar briefing</button>
+            <button class="button-cta" type="submit">Revisar solicitação</button>
           </div>
         </form>
         <div data-briefing-step="3" hidden>
           <dl class="briefing__summary"></dl>
-          <div class="briefing__actions">
+          <div class="briefing__actions briefing__actions--edit">
             <button class="briefing__back" type="button" data-briefing-go="1">
               Editar dados
             </button>
@@ -3287,7 +3381,7 @@
       const briefing = document.querySelector("#briefing");
       const briefingTrigger = document.querySelector(".briefing-trigger");
       const briefingTitle = briefing.querySelector("h2");
-      const briefingProgress = briefing.querySelector("progress");
+      const briefingProgress = briefing.querySelector("[role=progressbar]");
       const briefingStatus = briefing.querySelector("[aria-live]");
       const briefingSteps = Array.from(
         briefing.querySelectorAll("[data-briefing-step]"),
@@ -3297,7 +3391,7 @@
       const briefingTitles = [
         "Seus dados de contato",
         "Seu atendimento",
-        "Revise seu briefing",
+        "Confira sua solicitação",
       ];
       let currentStep = 1;
 
@@ -3307,7 +3401,8 @@
           panel.hidden = index !== step - 1;
         });
         briefingTitle.textContent = briefingTitles[step - 1];
-        briefingProgress.value = step;
+        briefingProgress.setAttribute("aria-valuenow", step);
+        briefingProgress.style.setProperty("--progresso", (step / 3) * 100 + "%");
         briefingStatus.textContent = "Etapa " + step + " de 3";
         briefing.scrollTop = 0;
         const field = briefingSteps[step - 1].querySelector("input, select");

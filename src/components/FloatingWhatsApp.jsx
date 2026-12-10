@@ -14,6 +14,7 @@ export default function FloatingWhatsApp() {
     function updateSurface() {
       frame = 0;
       const { left, top, width, height } = button.current.getBoundingClientRect();
+      if (!width || !height) return;
       const x = left + width / 2;
       const y = top + height / 2;
 

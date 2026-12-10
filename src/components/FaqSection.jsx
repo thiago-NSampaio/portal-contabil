@@ -30,7 +30,7 @@ export default function FaqSection() {
 
   return (
     <section className="framed-panel faq" id="duvidas" aria-labelledby="faq-title" tabIndex={-1}>
-      <div className="faq__inner">
+      <div className="faq__inner portal-container">
         <h2 id="faq-title">Dúvidas frequentes sobre nossa assessoria.</h2>
         <div className="faq__items">
           {questions.map(({ question, answer }, index) => {

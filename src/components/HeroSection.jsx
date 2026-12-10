@@ -8,19 +8,19 @@ const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
 export default function HeroSection() {
   return (
     <section className="framed-panel portal-hero" id="inicio" data-contact-surface="dark" aria-labelledby="hero-title" tabIndex={-1}>
-      <div className="portal-hero__layout">
+      <div className="portal-hero__layout portal-container">
         <div className="portal-hero__copy enter-soft">
           <h1 id="hero-title">
-            Menos burocracia, mais tempo para o seu <span className="hero-highlight">negócio crescer.</span>
+            <span className="hero-highlight">Assessoria contábil em Manaus</span> para empresas, MEIs e entidades
           </h1>
           <p>
-            Assessoria contábil, fiscal e trabalhista completa. Do MEI às empresas de grande
-            porte e Terceiro Setor, 100% preparado para a Reforma Tributária (IBS/CBS).
+            Atendimento presencial em Manaus e digital em todo o Amazonas.
+            Orientação para a transição do IBS e da CBS.
           </p>
           <div className="portal-hero__cta-row">
             <a className="button-cta" href={whatsappUrl}>
               <MessageCircle01 width={20} height={20} aria-hidden="true" />
-              Falar com um especialista
+              Falar pelo WhatsApp
             </a>
             <a className="portal-hero__secondary" href="#servicos">
               Conhecer serviços

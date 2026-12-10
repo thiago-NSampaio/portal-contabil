@@ -6,7 +6,8 @@ const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
 
 const audiences = [
   {
-    id: 'para-mei',
+    id: 'mei',
+    shortcut: 'MEI',
     title: 'Autônomos e MEIs',
     description: 'Para quem precisa formalizar o trabalho, emitir notas fiscais e manter o CNPJ ativo (incluindo suporte a parceiros locais como Moto+ Benefícios).',
     image: 'profissional-autonoma.webp',
@@ -14,16 +15,18 @@ const audiences = [
   },
   {
     id: 'empresas',
+    shortcut: 'Empresas',
     title: 'Pequenas, Médias e Grandes Empresas',
     description: 'Para empresários que buscam crescer com gestão financeira organizada, suporte consultivo e redução legal de impostos.',
-    image: 'planejamento-tributario.webp',
+    image: 'business-woman.jpeg',
     icon: Building07,
   },
   {
     id: 'terceiro-setor',
+    shortcut: 'Terceiro Setor e mandatos',
     title: 'Terceiro Setor e Assessoria Política',
     description: 'Para associações, ONGs, institutos e mandatos que exigem transparência, conformidade e prestação de contas rigorosa.',
-    image: 'gestao-de-equipe.webp',
+    image: 'small-business-team.jpeg',
     icon: Users03,
   },
 ];
@@ -31,11 +34,16 @@ const audiences = [
 export default function AudienceSection() {
   return (
     <section className="framed-panel audience" id="para-quem" aria-labelledby="audience-title">
-      <div className="audience__inner">
+      <div className="audience__inner portal-container">
         <h2 id="audience-title">Atendimento sob medida para o seu perfil.</h2>
+        <nav className="audience__shortcuts" aria-label="Perfis atendidos">
+          {audiences.map(({ id, shortcut }) => (
+            <a key={id} href={`#publico-${id}`}>{shortcut}</a>
+          ))}
+        </nav>
         <ul className="audience__grid">
           {audiences.map(({ id, title, description, image, icon: Icon }) => (
-            <li className="audience__card" id={`publico-${id}`} key={id}>
+            <li className="audience__card" id={`publico-${id}`} key={id} tabIndex={-1}>
               <img className="audience__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
               <div className="audience__copy">
                 <Icon className="audience__icon accent-icon" width={24} height={24} aria-hidden="true" />

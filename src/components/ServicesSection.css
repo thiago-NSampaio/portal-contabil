@@ -4,75 +4,14 @@
   color: var(--color-primary-900);
 }
 
-.services__banner {
-  position: relative;
-  padding-block: clamp(24px, 3.5vw, 48px);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.services__marquee {
-  display: grid;
-  gap: 4px;
-  overflow: hidden;
-  color: var(--border-subtle);
-  font: 800 clamp(2.6rem, 7vw, 7.5rem)/.94 var(--font-heading);
-  letter-spacing: -.055em;
-}
-
-.services__track {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-  animation: services-scroll 44s linear infinite;
-}
-
-.services__track:nth-child(2) {
-  animation-direction: reverse;
-  animation-duration: 52s;
-}
-
-.services__track span {
-  flex: none;
-  padding-inline-end: .38em;
-}
-
-.services__marquee[data-paused='true'] .services__track {
-  animation-play-state: paused;
-}
-
-@keyframes services-scroll {
-  to { transform: translateX(-50%); }
-}
-
-.services__motion-button {
-  position: absolute;
-  inset: auto clamp(18px, 4vw, 56px) 8px auto;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--border-control);
-  border-radius: 50%;
-  background: var(--bg-surface);
-  color: var(--color-primary-900);
-  cursor: pointer;
-}
-
-.services__motion-button:hover {
-  border-color: var(--color-primary-700);
-}
-
-.services__motion-button:focus-visible,
 .services__card:focus-visible,
 .services__contact-button:focus-visible {
-  outline: 2px solid var(--color-primary-700);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
 .services__inner {
-  max-width: 1424px;
-  margin-inline: auto;
-  padding: clamp(32px, 5vw, 72px) clamp(18px, 5vw, 72px) clamp(36px, 6vw, 88px);
+  padding-block: clamp(32px, 5vw, 72px) clamp(36px, 6vw, 88px);
 }
 
 .services__inner h2 {
@@ -132,6 +71,20 @@
 }
 
 
+.services__card-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .9375rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.services__card-action svg {
+  flex: none;
+}
+
 .services__contact {
   display: flex;
   justify-content: center;
@@ -169,15 +122,5 @@
 @media (max-width: 620px) {
   .services__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .services__track {
-    animation: none;
-  }
-
-  .services__motion-button {
-    display: none;
   }
 }
