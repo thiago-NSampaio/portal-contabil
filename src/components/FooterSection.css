@@ -266,6 +266,14 @@
   .portal-footer__actions {
     justify-content: center;
   }
+
+  .portal-footer__bottom {
+    padding-bottom: 0;
+  }
+
+  .portal-footer__bottom nav {
+    gap: 6px 12px;
+  }
 }
 
 .portal-footer .briefing-trigger {
