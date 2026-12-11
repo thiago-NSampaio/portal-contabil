@@ -62,13 +62,6 @@ export default function FooterSection() {
         </div>
         <div className="portal-footer__bottom">
           <p>© 2026 Portal Contábil — Assessoria Política e Empresarial.</p>
-          <nav aria-label="Navegação do rodapé">
-            <a href="#inicio">Início</a>
-            <a href="#servicos">Soluções</a>
-            <a href="#seguranca-fiscal">Segurança fiscal</a>
-            <a href="#checklist-fiscal">Checklist fiscal</a>
-            <a href="#duvidas">Dúvidas</a>
-          </nav>
         </div>
       </div>
     </footer>
