@@ -87,6 +87,7 @@
 .pillars__photo {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1.45;
   object-fit: cover;
   background: var(--bg-subtle);

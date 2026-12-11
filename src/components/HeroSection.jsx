@@ -2,11 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { mountHeroRotation } from './heroRotation.js';
 import { ArrowDown, FileCheck02, MessageCircle01, ShieldTick } from '@untitledui/icons';
 import { whatsappUrl } from './contact.js';
+import { photos } from './photos.js';
 import './HeroSection.css';
 
-const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
-
-const photos = ['woman-laptop-smile.webp', 'business-woman.webp', 'small-business-team.webp'];
+const heroPhotos = [photos.hero, photos.business, photos.team];
 
 export default function HeroSection() {
   const hero = useRef(null);
@@ -37,12 +36,11 @@ export default function HeroSection() {
 
         <div className="portal-hero__visual">
           <div className="portal-hero__portrait" aria-hidden="true">
-            {photos.map((photo, index) => (
+            {heroPhotos.map((photo, index) => (
               <img
-                key={photo}
+                key={photo.src}
                 className={index === 0 ? 'portal-hero__slide is-active' : 'portal-hero__slide'}
-                src={`${imagePath}${photo}`}
-                alt=""
+                {...photo}
                 fetchPriority={index === 0 ? 'high' : 'low'}
                 decoding="async"
               />

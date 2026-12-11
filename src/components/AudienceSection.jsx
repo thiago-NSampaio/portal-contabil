@@ -1,10 +1,9 @@
 import React from 'react';
 import PhotoCarousel from './PhotoCarousel.jsx';
 import { Briefcase01, Building07, Users03 } from '@untitledui/icons';
+import { photos } from './photos.js';
 import './PillarsSection.css';
 import './AudienceSection.css';
-
-const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
 
 const audiences = [
   {
@@ -12,7 +11,7 @@ const audiences = [
     shortcut: 'MEI',
     title: 'Autônomos e MEIs',
     description: 'Para quem precisa formalizar o trabalho, emitir notas fiscais e manter o CNPJ ativo (incluindo suporte a parceiros locais como Moto+ Benefícios).',
-    image: 'profissional-autonoma.webp',
+    image: photos.freelancer,
     icon: Briefcase01,
   },
   {
@@ -20,7 +19,7 @@ const audiences = [
     shortcut: 'Empresas',
     title: 'Pequenas, Médias e Grandes Empresas',
     description: 'Para empresários que buscam crescer com gestão financeira organizada, suporte consultivo e redução legal de impostos.',
-    image: 'business-woman.webp',
+    image: photos.business,
     icon: Building07,
   },
   {
@@ -28,7 +27,7 @@ const audiences = [
     shortcut: 'Terceiro Setor e mandatos',
     title: 'Terceiro Setor e Assessoria Política',
     description: 'Para associações, ONGs, institutos e mandatos que exigem transparência, conformidade e prestação de contas rigorosa.',
-    image: 'small-business-team.webp',
+    image: photos.team,
     icon: Users03,
   },
 ];
@@ -64,7 +63,7 @@ export default function AudienceSection() {
         >
           {audiences.map(({ id, title, description, image, icon: Icon }) => (
             <li className="audience__card pillars__card" id={`publico-${id}`} key={id} tabIndex={-1}>
-              <img className="pillars__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
+              <img className="pillars__photo" {...image} loading="lazy" />
               <div className="pillars__card-copy">
                 <span className="pillars__icon accent-icon">
                   <Icon width={24} height={24} aria-hidden="true" />

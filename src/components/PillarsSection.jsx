@@ -1,28 +1,27 @@
 import React from 'react';
 import PhotoCarousel from './PhotoCarousel.jsx';
 import { Calculator, FileCheck02, Users03 } from '@untitledui/icons';
+import { photos } from './photos.js';
 import './PillarsSection.css';
-
-const imagePath = `${import.meta.env.BASE_URL}images/portal-contabil/`;
 
 const pillars = [
   {
     title: 'Segurança Fiscal & Certidões',
     description: 'Mantenha certidões negativas em dia para participar de licitações, fechar contratos e conseguir financiamentos.',
-    image: 'business-woman.webp',
+    image: photos.business,
     icon: FileCheck02,
   },
   {
     id: 'reforma-tributaria',
     title: 'Economia Legal & Reforma Tributária',
     description: 'Escolha o regime ideal (Simples Nacional, MEI, ME ou EPP) e prepare sua empresa para a transição do IBS e CBS.',
-    image: 'frendly-accountant.webp',
+    image: photos.consultation,
     icon: Calculator,
   },
   {
     title: 'Tranquilidade no RH',
     description: 'Folha de pagamento, pró-labore, 13º salário e encargos trabalhistas calculados sem erros ou atrasos.',
-    image: 'small-business-team.webp',
+    image: photos.team,
     icon: Users03,
   },
 ];
@@ -45,7 +44,7 @@ export default function PillarsSection() {
           <PhotoCarousel className="pillars__cards" label="Cards de segurança fiscal" slides={pillars}>
             {pillars.map(({ id, title, description, image, icon: Icon }) => (
               <li id={id} key={title} className="pillars__card">
-                <img className="pillars__photo" src={`${imagePath}${image}`} alt="" loading="lazy" />
+                <img className="pillars__photo" {...image} loading="lazy" />
                 <div className="pillars__card-copy">
                   <span className="pillars__icon accent-icon">
                     <Icon width={24} height={24} aria-hidden="true" />
