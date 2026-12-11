@@ -1,6 +1,6 @@
 import React from 'react';
 import PhotoCarousel from './PhotoCarousel.jsx';
-import { ArrowRight, Briefcase01, Building07, Users03 } from '@untitledui/icons';
+import { Briefcase01, Building07, Users03 } from '@untitledui/icons';
 import { photos } from './photos.js';
 import './PillarsSection.css';
 import './AudienceSection.css';
@@ -68,7 +68,6 @@ export default function AudienceSection() {
                 <img data-scroll-reveal="photo" className="pillars__photo" {...image} loading="lazy" />
               </div>
               <div className="pillars__card-copy">
-                <ArrowRight className="card-direction" size={20} aria-hidden="true" />
                 <span className="pillars__icon accent-icon">
                   <Icon width={24} height={24} aria-hidden="true" />
                 </span>

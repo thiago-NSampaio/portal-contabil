@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowRight, Briefcase01, Building07, Calculator, File06, FileCheck02,
+  Briefcase01, Building07, Calculator, File06, FileCheck02,
   MessageCircle01, Users03,
 } from '@untitledui/icons';
 import { whatsappUrl } from './contact.js';
@@ -55,7 +55,6 @@ export default function ServicesSection() {
           {services.map(({ id, title, description, icon: Icon }) => (
             <li data-scroll-reveal="card" id={id} key={id}>
               <article className="services__card">
-                <ArrowRight className="card-direction" size={20} aria-hidden="true" />
                 <Icon className="services__icon accent-icon" width={24} height={24} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{description}</p>
