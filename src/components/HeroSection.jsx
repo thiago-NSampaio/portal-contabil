@@ -16,7 +16,7 @@ export default function HeroSection() {
       <div className="portal-hero__layout portal-container">
         <div className="portal-hero__copy">
           <h1 id="hero-title">
-            <span className="hero-highlight">Assessoria contábil em Manaus</span> para empresas, MEIs e entidades
+            <span className="hero-highlight">Assessoria contábil</span> para empresas, MEIs e entidades
           </h1>
           <p>
             Atendimento presencial em Manaus e digital em todo o Amazonas.
