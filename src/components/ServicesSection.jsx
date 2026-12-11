@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Briefcase01, Building07, Calculator, File06, FileCheck02,
+  ArrowRight, Briefcase01, Building07, Calculator, File06, FileCheck02,
   MessageCircle01, Users03,
 } from '@untitledui/icons';
 import { whatsappUrl } from './contact.js';
@@ -50,11 +50,12 @@ export default function ServicesSection() {
     <section className="framed-panel services" id="servicos" aria-labelledby="services-title" tabIndex={-1}>
 
       <div className="services__inner portal-container">
-        <h2 id="services-title">Soluções completas para cada fase da sua empresa.</h2>
+        <h2 data-scroll-reveal="text" id="services-title">Soluções completas para cada fase da sua empresa.</h2>
         <ul className="services__grid">
           {services.map(({ id, title, description, icon: Icon }) => (
-            <li id={id} key={id}>
+            <li data-scroll-reveal="card" id={id} key={id}>
               <article className="services__card">
+                <ArrowRight className="card-direction" size={20} aria-hidden="true" />
                 <Icon className="services__icon accent-icon" width={24} height={24} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{description}</p>

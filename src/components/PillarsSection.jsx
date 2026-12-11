@@ -1,6 +1,6 @@
 import React from 'react';
 import PhotoCarousel from './PhotoCarousel.jsx';
-import { Calculator, FileCheck02, Users03 } from '@untitledui/icons';
+import { ArrowRight, Calculator, FileCheck02, Users03 } from '@untitledui/icons';
 import { photos } from './photos.js';
 import './PillarsSection.css';
 
@@ -32,8 +32,8 @@ export default function PillarsSection() {
       <div className="pillars__inner portal-container">
         <header className="pillars__header">
           <span className="pillars__badge">ASSESSORIA CONTÁBIL EM MANAUS</span>
-          <h2 id="pillars-title">Deixe a complexidade tributária com quem entende do assunto.</h2>
-          <p>
+          <h2 data-scroll-reveal="text" id="pillars-title">Deixe a complexidade tributária com quem entende do assunto.</h2>
+          <p data-scroll-reveal="text">
             Gerenciar um negócio já exige toda a sua energia. Evite multas, bloqueios fiscais e
             impostos pagos a mais com um acompanhamento próximo.
           </p>
@@ -43,9 +43,12 @@ export default function PillarsSection() {
           <span className="pillars__stencil text-stencil" aria-hidden="true">SEGURANÇA FISCAL</span>
           <PhotoCarousel className="pillars__cards" label="Cards de segurança fiscal" slides={pillars}>
             {pillars.map(({ id, title, description, image, icon: Icon }) => (
-              <li id={id} key={title} className="pillars__card">
-                <img className="pillars__photo" {...image} loading="lazy" />
+              <li data-scroll-reveal="card" id={id} key={title} className="pillars__card">
+                <div className="pillars__photo-frame">
+                  <img data-scroll-reveal="photo" className="pillars__photo" {...image} loading="lazy" />
+                </div>
                 <div className="pillars__card-copy">
+                  <ArrowRight className="card-direction" size={20} aria-hidden="true" />
                   <span className="pillars__icon accent-icon">
                     <Icon width={24} height={24} aria-hidden="true" />
                   </span>

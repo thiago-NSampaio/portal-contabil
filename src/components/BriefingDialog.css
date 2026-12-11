@@ -1,0 +1,253 @@
+html:has(.briefing[open]) {
+  overflow: hidden;
+}
+
+.briefing {
+  --atendimento-marinho: #14244b;
+  --atendimento-trilho: #e2e8f0;
+  width: min(540px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  background: var(--bg-surface);
+  color: var(--atendimento-marinho);
+  box-shadow: 0 24px 48px -12px rgba(11, 19, 38, 0.35);
+  overscroll-behavior: contain;
+}
+
+.briefing::backdrop {
+  background: rgba(11, 19, 38, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.briefing__panel {
+  padding: clamp(18px, 5vw, 32px);
+}
+
+.briefing__top,
+.briefing__progress,
+.briefing__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.briefing__top {
+  justify-content: space-between;
+}
+.briefing .briefing__top p {
+  color: var(--atendimento-marinho);
+  font-weight: 700;
+}
+
+.briefing__progress {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.briefing__track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--atendimento-trilho);
+}
+
+.briefing__fill {
+  display: block;
+  width: var(--progresso, 33.333%);
+  height: 100%;
+  border-radius: inherit;
+  background: #f4b400;
+  transition: width 0.35s ease;
+}
+
+.briefing h2 {
+  margin: 20px 0 12px;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.15;
+}
+
+.briefing form:not([hidden]) {
+  display: grid;
+  gap: 14px;
+}
+
+.briefing p,
+.briefing small {
+  color: var(--color-text-muted);
+}
+.briefing p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.briefing label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.briefing small {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.briefing :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: inherit;
+  font: 400 1rem/1.4 var(--font-body);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.briefing textarea {
+  resize: vertical;
+}
+
+.briefing__actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.briefing__close,
+.briefing__back {
+  display: inline-grid;
+  min-width: 48px;
+  min-height: 48px;
+  place-items: center;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--atendimento-marinho);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.briefing__close:hover,
+.briefing__back:hover,
+.briefing__actions--edit .briefing__back {
+  background: #eef2f8;
+}
+
+.briefing__actions--edit .briefing__back {
+  font-size: 0.875rem;
+}
+
+.briefing__actions--edit .briefing__back:hover {
+  background: var(--atendimento-trilho);
+}
+
+.briefing__actions--between {
+  justify-content: space-between;
+}
+
+.briefing__actions--edit {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.briefing__select {
+  position: relative;
+  display: block;
+}
+
+.briefing__select select {
+  appearance: none;
+  padding-inline-end: 40px;
+}
+
+.briefing__select svg {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.briefing .button-cta {
+  outline: none;
+  background: var(--color-cta-500);
+  color: var(--atendimento-marinho);
+}
+
+.briefing .button-cta:hover {
+  background: var(--color-cta-600);
+}
+
+.briefing :is(button, a):focus-visible {
+  outline: 2px solid var(--atendimento-marinho);
+  outline-offset: 3px;
+}
+
+.briefing :is(input, select, textarea):focus {
+  background: #ffffff;
+}
+
+.briefing :is(input, select, textarea):focus-visible {
+  border-color: var(--atendimento-marinho);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(20, 36, 75, 0.12);
+}
+
+.briefing__summary {
+  margin: 0 0 14px;
+  padding: 0 16px;
+  border: 1px solid var(--atendimento-trilho);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.briefing__summary > div {
+  padding-block: 10px;
+}
+
+.briefing__summary > div + div {
+  border-top: 1px solid var(--atendimento-trilho);
+}
+
+.briefing__summary dt {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.briefing__summary dd {
+  margin: 3px 0 0;
+  color: var(--atendimento-marinho);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.briefing__send {
+  width: 100%;
+  min-height: 52px;
+  margin: 10px 0;
+  text-decoration: none;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .briefing__fill,
+  .briefing__close,
+  .briefing__back,
+  .briefing :is(input, select, textarea) {
+    transition: none;
+  }
+}

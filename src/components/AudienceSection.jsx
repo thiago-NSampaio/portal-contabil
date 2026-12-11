@@ -1,6 +1,6 @@
 import React from 'react';
 import PhotoCarousel from './PhotoCarousel.jsx';
-import { Briefcase01, Building07, Users03 } from '@untitledui/icons';
+import { ArrowRight, Briefcase01, Building07, Users03 } from '@untitledui/icons';
 import { photos } from './photos.js';
 import './PillarsSection.css';
 import './AudienceSection.css';
@@ -36,7 +36,7 @@ export default function AudienceSection() {
   return (
     <section className="framed-panel audience" id="para-quem" aria-labelledby="audience-title">
       <div className="audience__inner portal-container">
-        <h2 id="audience-title">Atendimento sob medida para o seu perfil.</h2>
+        <h2 data-scroll-reveal="text" id="audience-title">Atendimento sob medida para o seu perfil.</h2>
         <PhotoCarousel
           className="audience__grid"
           label="Cards de perfis atendidos"
@@ -48,9 +48,9 @@ export default function AudienceSection() {
                   key={id}
                   href={`#publico-${id}`}
                   data-active={index === activeIndex || undefined}
+                  aria-current={index === activeIndex ? 'true' : undefined}
                   onClick={(event) => {
-                    if (!matchMedia('(max-width: 820px)').matches ||
-                        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                     event.preventDefault();
                     scrollToSlide(index);
                   }}
@@ -61,10 +61,14 @@ export default function AudienceSection() {
             </nav>
           )}
         >
-          {audiences.map(({ id, title, description, image, icon: Icon }) => (
-            <li className="audience__card pillars__card" id={`publico-${id}`} key={id} tabIndex={-1}>
-              <img className="pillars__photo" {...image} loading="lazy" />
+          {(activeIndex) => audiences.map(({ id, title, description, image, icon: Icon }, index) => (
+            <li data-scroll-reveal="card" className="audience__card pillars__card" id={`publico-${id}`} key={id} tabIndex={-1}
+              data-active={index === activeIndex || undefined}>
+              <div className="pillars__photo-frame">
+                <img data-scroll-reveal="photo" className="pillars__photo" {...image} loading="lazy" />
+              </div>
               <div className="pillars__card-copy">
+                <ArrowRight className="card-direction" size={20} aria-hidden="true" />
                 <span className="pillars__icon accent-icon">
                   <Icon width={24} height={24} aria-hidden="true" />
                 </span>

@@ -154,3 +154,147 @@ body {
     width: min(100%, calc(100% - 2 * (88px - var(--portal-container-padding))));
   }
 }
+
+.services__card {
+  position: relative;
+}
+
+.card-direction {
+  position: absolute;
+  inset: 18px 18px auto auto;
+  color: #14244b;
+}
+
+.fiscal-checklist__progress {
+  flex: 0 0 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.24);
+}
+
+.fiscal-checklist__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-cta-500);
+  transform: scaleX(var(--checklist-progress, 0));
+  transform-origin: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.services__card, .pillars__card):hover {
+    border-color: var(--color-accent-500);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --portal-motion-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --hero-stagger: 70ms;
+  }
+
+  .portal-hero__copy > :where(h1, p, .portal-hero__cta-row),
+  .portal-hero__portrait {
+    animation: portal-motion-enter 400ms var(--portal-motion-out) backwards;
+  }
+
+  .portal-hero__copy > p {
+    animation-delay: var(--hero-stagger);
+  }
+
+  .portal-hero__cta-row {
+    animation-delay: calc(2 * var(--hero-stagger));
+  }
+
+  .portal-hero__portrait {
+    animation-delay: calc(3 * var(--hero-stagger));
+  }
+
+  @keyframes portal-motion-enter {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  :is(.button-cta, .faq__question, .fiscal-checklist__item) {
+    transition: scale 120ms var(--portal-motion-out);
+  }
+
+  :is(.button-cta, .faq__question, .fiscal-checklist__item):active {
+    scale: 0.98;
+  }
+
+  .fiscal-checklist__progress span {
+    transition: transform 240ms var(--portal-motion-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.services__card, .pillars__card) {
+      transition: translate 180ms var(--portal-motion-out), border-color 180ms ease;
+    }
+
+    .card-direction {
+      transition: translate 180ms var(--portal-motion-out);
+    }
+
+    :is(.services__card, .pillars__card):hover {
+      translate: 0 -4px;
+    }
+
+    :is(.services__card, .pillars__card):hover .card-direction {
+      translate: 4px 0;
+    }
+  }
+}
+
+
+.pillars__photo-frame {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="pending"]:not([data-scroll-reveal="photo"]) {
+    opacity: 0;
+  }
+
+  [data-reveal-state="visible"] {
+    animation: portal-scroll-reveal 0.65s var(--portal-motion-out) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-scroll-reveal="card"] {
+    --reveal-distance: 28px;
+  }
+
+  [data-scroll-reveal="photo"][data-reveal-state="visible"] {
+    animation: portal-photo-settle 0.9s var(--portal-motion-out) backwards;
+  }
+
+  [data-scroll-reveal]:is(:focus-within, :target) {
+    opacity: 1;
+    animation: none;
+  }
+
+  @keyframes portal-scroll-reveal {
+    from {
+      opacity: 0;
+      translate: 0 var(--reveal-distance, 24px);
+    }
+
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  @keyframes portal-photo-settle {
+    from { scale: 1.05; }
+    to { scale: 1; }
+  }
+}

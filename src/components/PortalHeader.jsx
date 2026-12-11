@@ -24,6 +24,7 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
   const [activeSection, setActiveSection] = useState('#inicio');
   const [overDarkSection, setOverDarkSection] = useState(false);
   const headerBar = useRef(null);
+  const progressBar = useRef(null);
   const brand = useRef(null);
   const menuToggle = useRef(null);
   const menuContact = useRef(null);
@@ -39,6 +40,12 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
       frame = 0;
       const headerHeight = headerBar.current.offsetHeight;
       const current = sections.findLast(([, section]) => section?.getBoundingClientRect().top <= headerHeight + 1);
+      const scrolling = document.scrollingElement;
+      const scrollRange = scrolling.scrollHeight - scrolling.clientHeight;
+      const scrollProgress = scrollRange > 0
+        ? Math.min(1, Math.max(0, scrolling.scrollTop / scrollRange))
+        : 0;
+      progressBar.current.style.transform = `scaleX(${scrollProgress})`;
       setOverDarkSection(hero.getBoundingClientRect().bottom >= headerHeight ||
         footer.getBoundingClientRect().top <= 0);
       setActiveSection(current?.[0] ?? '#inicio');
@@ -161,6 +168,7 @@ export default function PortalHeader({ menuOpen, setMenuOpen }) {
             </a>
           </div>
         </div>
+        <div ref={progressBar} className="portal-header__scroll-progress" aria-hidden="true" />
       </header>
     </>
   );

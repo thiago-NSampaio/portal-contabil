@@ -33,7 +33,7 @@
     scroll-snap-align: start;
   }
 
-  .photo-carousel > li > img {
+  .photo-carousel .pillars__photo {
     height: 190px;
     aspect-ratio: auto;
     object-fit: cover;

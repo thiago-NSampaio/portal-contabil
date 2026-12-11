@@ -1,33 +1,32 @@
-# AGENTS.md — Diretrizes do Projeto Portal Contábil
+# AGENTS.md — Diretrizes do Projeto Portal Contábil (Stack React)
 
 ## 1. Visão Geral do Projeto
-Este repositório contém o desenvolvimento da landing page institucional e de alta conversão do **Portal Contábil – Assessoria Política e Empresarial** (`@portalcontabil_e_p`), escritório localizado em **Manaus, Amazonas**.
+Este repositório contém a landing page institucional e de alta conversão do **Portal Contábil – Assessoria Política e Empresarial** (`@portalcontabil_e_p`), escritório localizado em **Manaus, Amazonas**.
 
 ## 2. Skills e Bibliotecas Locais Obrigatórias
-* **Skill de Design:** Sempre ative e aplique os princípios, heurísticas visuais e padrões de refinamento da skill **`frontend-design`** ao projetar layouts, hierarquia tipográfica, espaçamentos e microinterações.
-* **Biblioteca de Ícones (`@untitledui/icons`):** Utilize exclusivamente os ícones da biblioteca **`@untitledui/icons`** já instalada localmente em `node_modules/@untitledui/icons`.
-  * **Como aplicar em HTML único (`index.html`):** Leia os arquivos SVG correspondentes dentro de `node_modules/@untitledui/icons/` e incorpore-os como **SVG inline limpo** (`stroke="currentColor"`, `stroke-width="2"`, `width="20"` ou `"24"`), garantindo carregamento instantâneo sem dependências externas.
-  * **Proibido:** Não crie ícones genéricos improvisados e não importe fontes de ícones via CDN.
+* **Skill de Design (`frontend-design`):** Sempre ative e aplique os princípios visuais, hierarquia tipográfica, espaçamentos e microinterações da skill **`frontend-design`** ao criar ou editar componentes.
+* **Skill de Auditoria (`audit-website`):** Utilize para validar SEO técnico, performance, acessibilidade e limpeza do build de produção (`dist/`).
+* **Biblioteca de Ícones (`@untitledui/icons`):** Utilize exclusivamente os ícones da biblioteca **`@untitledui/icons`** já instalada em `node_modules/@untitledui/icons`, importando-os diretamente como componentes React (`import { IconName } from '@untitledui/icons'`).
+  * **Proibido:** Não crie ícones improvisados e não importe fontes de ícones via CDN.
 
-## 3. Regras Críticas de Execução (Segurança e Escopo)
-* **Leitura Estritamente Local:** Ao analisar referências, leia **APENAS** os arquivos locais dentro das pastas `fluidy.site/` e `contabilizei.com.br/` (HTML, CSS, JS e imagens locais), além de `node_modules/@untitledui/icons/` e arquivos na pasta `docs/`.
-* **Proibido Acesso Web:** **NUNCA** acesse a internet, não abra URLs externas (`https://fluidy.site`, `https://contabilizei.com.br`, etc.) e não tente baixar bibliotecas ou pacotes via CDN/npm.
-* **Stack Tecnológica:** Todo o código final da página deve ser gerado em **HTML5 semântico, CSS3 moderno e JavaScript puro (Vanilla JS)** em um único arquivo `index.html` (com CSS e JS inline), sem frameworks de runtime.
+## 3. Regras Críticas de Execução (Stack React e Escopo Local)
+* **Stack Tecnológica (React):** Todo o desenvolvimento deve ser feito em **React (Vite)** utilizando componentes modulares em `src/components/` (`.jsx` e `.css`), hooks nativos (`useState`, `useEffect`, `IntersectionObserver`) e assets organizados em `public/images/portal-contabil/`.
+  * **Proibido:** Não gere arquivos HTML únicos monolíticos (`index.html` com CSS/JS inline). Mantenha a arquitetura limpa de componentes React.
+* **Leitura Estritamente Local:** Ao analisar referências, leia **APENAS** os arquivos locais dentro das pastas `fluidy.site/` e `contabilizei.com.br/`, além de `public/images/portal-contabil/`, `node_modules/@untitledui/icons/` e `docs/`.
+* **Proibido Acesso Web:** **NUNCA** acesse a internet, não abra URLs externas (`https://fluidy.site`, `https://contabilizei.com.br`, etc.) e não tente baixar pacotes externos da rede.
 
 ## 4. Direção de Arte e Arquitetura Híbrida
-Toda criação ou edição de interface deve combinar três fontes específicas:
-1. **Estrutura, Layout e Comportamento (`fluidy.site/`):** Replique o sistema de containers, proporções de tela, alinhamentos, bordas arredondadas, gradientes suaves, ritmo visual e microinterações/animações encontrados nos arquivos locais de `fluidy.site/`.
-2. **Hero Section:** Estrutura visual, posicionamento e comportamento extraídos de fluidy.site/, utilizando exclusivamente as fotografias locais da pasta contabilizei.com.br/ para o destaque central, card lateral e avatares da equipe.
-3. **Identidade Visual e Conteúdo (Portal Contábil):** Aplique a paleta institucional e o escopo real de serviços do escritório em Manaus.
+1. **Header & Estrutura (`fluidy.site/`):** Header fixo escuro com efeito glassmorphism (`backdrop-filter: blur`), logotipo vetorial branco e âmbar integrado, barra de progresso de scroll na base e painéis emoldurados modernos.
+2. **Hero & Feeling (`contabilizei.com.br/`):** Hero full azul-marinho com foto assimétrica (curva inferior esquerda), comunicação direta, acessível e sem "contabilês".
+3. **Identidade Visual e Conteúdo (Portal Contábil):** Paleta institucional e escopo real de serviços do escritório em Manaus.
 
-## 5. Tokens Visuais Obrigatórios (Portal Contábil)
-* **Primária Escura (Autoridade/Cabeçalho/Rodapé):** `#0F2342` (Azul-Marinho Profundo)
-* **Primária Média (Links/Ícones/Destaques):** `#1D4ED8` (Azul Institucional)
-* **Destaque da Marca (Selos/Detalhes):** `#F4B400 ` (Dourado Âmbar)
-* **Conversão Principal (Botões WhatsApp):** `#ceff00` (Verde-lima) / Hover: `#b8e600`
-* **Fundo Geral:** `#F8FAFC` (Branco Gelo)
-* **Superfície / Cards:** `#FFFFFF` (Branco Puro) com bordas sutis `#E2E8F0`
-* **Texto Principal:** `#1E293B` (Grafite Escuro) / **Texto Secundário:** `#64748B`
+## 5. Tokens Visuais Obrigatórios (Identidade Oficial Portal Contábil)
+* **Primária Escura (Autoridade / Header / Hero / Rodapé):** `#14244B` (Azul-Marinho Oficial) e `#0B1326` (Azul-Marinho Profundo para base do rodapé).
+* **Destaque Institucional da Marca (Badges, Sublinhados, Ícones, Barra de Progresso e Alertas):** `#F4B400` (Dourado Âmbar Oficial).
+* **Conversão e Contato Exclusivo (Botões WhatsApp / Conversar):** `#ceff00` (Verde-Lima) / Hover: `#b8e600`.
+  * *Regra de uso:* Use `#ceff00` **exclusivamente** nos botões de ação para iniciar conversa ou solicitar atendimento, sempre com texto e ícones em Azul-Marinho escuro (`#14244B`, `font-weight: 700`).
+* **Fundo Geral:** `#F5F7FB` (Branco Gelo Matizado) | **Superfície / Cards:** `#FFFFFF` com borda `#DCE3F0`.
+* **Texto Principal:** `#14244B` / `#1E293B` | **Texto Secundário:** `#5B6B88`.
 * **Tipografia:** `Plus Jakarta Sans` (títulos, pesos 700–800) e `Inter` (corpo, pesos 400–600), com fallback `system-ui, -apple-system, sans-serif`.
 
 ## 6. Conteúdo e Regras de Negócio da Marca
@@ -48,4 +47,4 @@ Toda criação ou edição de interface deve combinar três fontes específicas:
 ## 7. Padrões de Qualidade e Responsividade
 * Garanta adaptação fluida entre Desktop (`1440px`) e Mobile (`390px`), sem quebra horizontal (`overflow-x: hidden`).
 * Mantenha botões de ação com altura mínima de `48px` para facilitar o toque em dispositivos móveis.
-* Evite imagens genéricas de calculadoras ou pilhas de papel; priorize estética executiva, limpa e humanizada.
+* Use imagens otimizadas em `.webp` com `alt` descritivo e `loading="lazy"` abaixo da primeira dobra.

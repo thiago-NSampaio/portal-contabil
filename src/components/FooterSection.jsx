@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import { revealFooterPhoto } from './footerPhoto.js';
+import React from 'react';
 import PortalLogo from './PortalLogo.jsx';
+import BriefingDialog from './BriefingDialog.jsx';
 import { Camera01, MessageCircle01 } from '@untitledui/icons';
 import { whatsappNumber, whatsappUrl } from './contact.js';
 import './FooterSection.css';
@@ -8,27 +8,28 @@ import './FooterSection.css';
 const teamPhoto = `${import.meta.env.BASE_URL}images/portal-contabil/friendly-account.webp`;
 
 export default function FooterSection() {
-  const photo = useRef(null);
-  useEffect(() => revealFooterPhoto(photo.current), []);
-
   return (
     <footer className="framed-panel portal-footer" data-contact-surface="dark">
       <section className="portal-footer__section" id="contato" aria-labelledby="footer-cta-title" tabIndex={-1}>
         <div className="portal-footer__inner portal-container portal-footer__content">
           <div className="portal-footer__cta">
-            <h2 id="footer-cta-title">
+            <h2 data-scroll-reveal="text" id="footer-cta-title">
               Pronto para colocar a contabilidade da <span>sua empresa em dia?</span>
             </h2>
-            <p>Tire suas dúvidas diretamente com nossa equipe em Manaus e descubra o melhor caminho para o seu negócio crescer com segurança.</p>
-            <a className="button-cta portal-footer__button" href={whatsappUrl}>
-              <MessageCircle01 width={20} height={20} aria-hidden="true" />
-              <span>Falar agora pelo WhatsApp — {whatsappNumber}</span>
-            </a>
+            <p data-scroll-reveal="text">Tire suas dúvidas diretamente com nossa equipe em Manaus e descubra o melhor caminho para o seu negócio crescer com segurança.</p>
+            <div className="portal-footer__actions">
+              <a className="button-cta portal-footer__button" href={whatsappUrl}>
+                <MessageCircle01 width={20} height={20} aria-hidden="true" />
+                <span>Conversar no WhatsApp</span>
+              </a>
+              <BriefingDialog />
+            </div>
           </div>
-          <figure ref={photo} className="portal-footer__visual">
+          <figure className="portal-footer__visual">
             <div className="portal-footer__portrait">
               <img
                 className="portal-footer__photo"
+                data-scroll-reveal="photo"
                 src={teamPhoto}
                 alt="Profissional sorrindo e acenando com um notebook na mão"
                 width="1400"
@@ -60,7 +61,7 @@ export default function FooterSection() {
           </div>
         </div>
         <div className="portal-footer__bottom">
-          <p>© 2026 Portal Contábil — Assessoria Política e Empresarial. Manaus, AM.</p>
+          <p>© 2026 Portal Contábil — Assessoria Política e Empresarial.</p>
           <nav aria-label="Navegação do rodapé">
             <a href="#inicio">Início</a>
             <a href="#servicos">Soluções</a>

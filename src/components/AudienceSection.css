@@ -30,6 +30,15 @@
   border-color: var(--color-primary-700);
 }
 
+.audience__card[data-active="true"] {
+  border-color: var(--color-accent-500);
+  background: var(--color-accent-500);
+}
+
+.audience__card[data-active="true"] p {
+  color: var(--color-primary-900);
+}
+
 .audience__shortcuts {
   display: flex;
   flex-wrap: wrap;
@@ -51,9 +60,7 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 820px) {
-  .audience__shortcuts a[data-active="true"] {
-    text-decoration-color: #F4B400;
-    text-decoration-thickness: 2px;
-  }
+.audience__shortcuts a[data-active="true"] {
+  text-decoration-color: var(--color-accent-500);
+  text-decoration-thickness: 2px;
 }

@@ -95,33 +95,6 @@
   object-position: center 15%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .portal-footer__visual.has-photo-reveal:not(.is-revealed) .portal-footer__portrait {
-    transform: scale(.65);
-    filter: blur(12px);
-  }
-
-  .portal-footer__visual.is-revealed .portal-footer__portrait {
-    animation: footer-photo-reveal 1.15s ease-out both;
-  }
-
-  @keyframes footer-photo-reveal {
-    from {
-      transform: scale(.65);
-      filter: blur(12px);
-    }
-
-    45% {
-      filter: blur(8px);
-    }
-
-    to {
-      transform: scale(1);
-      filter: blur(0);
-    }
-  }
-}
-
 .portal-footer__badge {
   position: relative;
   z-index: 2;
@@ -281,4 +254,27 @@
   .portal-footer__visual {
     --footer-photo-size: 230px;
   }
+}
+
+.portal-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 820px) {
+  .portal-footer__actions {
+    justify-content: center;
+  }
+}
+
+.portal-footer .briefing-trigger {
+  border-color: var(--border-on-dark);
+  background: transparent;
+  color: var(--bg-surface);
+}
+
+.portal-footer .briefing-trigger:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: var(--color-accent-500);
 }

@@ -18,12 +18,23 @@ export default function ChecklistSection() {
     <section className="framed-panel fiscal-checklist" id="checklist-fiscal" data-contact-surface="dark" aria-labelledby="checklist-title" tabIndex={-1}>
       <div className="fiscal-checklist__inner portal-container">
         <div className="fiscal-checklist__intro">
-          <h2 id="checklist-title">Veja o que está em dia na sua empresa</h2>
+          <h2 data-scroll-reveal="text" id="checklist-title">Veja o que está em dia na sua empresa</h2>
         </div>
         <div className="fiscal-checklist__body">
           <div className="fiscal-checklist__summary">
             <p id="checklist-instructions">Marque os itens que estão em dia.</p>
             <output>{checkedCount} de {checks.length} marcados</output>
+            <div
+              className="fiscal-checklist__progress"
+              role="progressbar"
+              aria-label="Progresso do checklist fiscal"
+              aria-valuemin={0}
+              aria-valuemax={checks.length}
+              aria-valuenow={checkedCount}
+              style={{ '--checklist-progress': checkedCount / checks.length }}
+            >
+              <span />
+            </div>
           </div>
           <ul className="fiscal-checklist__items" aria-describedby="checklist-instructions">
             {checks.map(({ id, text }) => {
@@ -31,7 +42,7 @@ export default function ChecklistSection() {
               const StatusIcon = checked ? CheckSquare : Square;
 
               return (
-                <li key={id}>
+                <li data-scroll-reveal="item" key={id}>
                   <label className="fiscal-checklist__item">
                     <input
                       type="checkbox"
